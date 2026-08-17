@@ -1,4 +1,4 @@
-# Velo — AI Website Speed Agent
+# AI Website Speed Agent
 
 Measures any page, explains what's slow in both business and developer language, plans the fixes
 it would apply, and projects the score. Built for Challenge 4.

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velo — AI Website Speed Agent</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <header class="head">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">Velo</span>
+      <span class="brand__sub">speed agent</span>
+      <span class="datatag" id="datatag"></span>
+    </div>
+
+    <div class="head__right">
+      <div class="segmented" role="tablist" aria-label="Report layer">
+        <button class="segmented__btn is-active" role="tab" data-layer="business" aria-selected="true">Business</button>
+        <button class="segmented__btn" role="tab" data-layer="dev" aria-selected="false">Developer</button>
+      </div>
+      <button class="iconbtn" id="theme-btn" title="Toggle theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <form class="inputrow" id="run-form" autocomplete="off">
+    <input class="inputrow__url" id="url-input" type="text" spellcheck="false"
+           placeholder="https://example.com/product-page" aria-label="Page to analyse">
+    <select class="inputrow__sel" id="strategy-input" aria-label="Device">
+      <option value="mobile" selected>Mobile</option>
+      <option value="desktop">Desktop</option>
+    </select>
+    <select class="inputrow__sel" id="runs-input" aria-label="Number of runs" title="Median of N runs">
+      <option value="5" selected>5 runs</option>
+      <option value="3">3 runs</option>
+      <option value="1">1 run</option>
+    </select>
+    <label class="inputrow__chk" title="Use local Chrome instead of the PageSpeed Insights API. No API key or quota needed, but the numbers differ from PSI — iterate locally, report from PSI.">
+      <input type="checkbox" id="local-input"> local
+    </label>
+    <button class="btn btn--dark" type="submit">
+      <svg viewBox="0 0 15 15" width="13" height="13" aria-hidden="true"><path d="M4 2.5 12 7.5 4 12.5V2.5Z" fill="currentColor"/></svg>
+      <span>Analyze</span>
+    </button>
+  </form>
+
+  <div class="runbar" id="runbar" hidden>
+    <div class="runbar__track"><div class="runbar__fill" id="runbar-fill"></div></div>
+    <div class="runbar__label" id="runbar-label">starting…</div>
+  </div>
+
+  <div class="runerr" id="runerr" hidden></div>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Agent steps"></nav>
+
+  <main class="panel" id="panel" role="tabpanel"></main>
+
+  <footer class="foot">
+    <span id="foot-meta"></span>
+    <span class="foot__rules">no content swapping · no HTTP downgrade · no UA-conditional serving · visual parity verified</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="run-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

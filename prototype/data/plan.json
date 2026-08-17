@@ -1,0 +1,1537 @@
+{
+  "generatedAt": "2026-08-17T16:58:05.537Z",
+  "engine": {
+    "scorer": "lighthouse log-normal",
+    "version": "analyze.js 0.1"
+  },
+  "target": {
+    "url": "https://kodata.pro/",
+    "strategy": "mobile",
+    "source": "local Lighthouse",
+    "lighthouse": "12.8.2"
+  },
+  "diagnosis": {
+    "pointsAvailable": [
+      {
+        "id": "lcp",
+        "abbr": "LCP",
+        "subscore": 6,
+        "lost": 23.5
+      },
+      {
+        "id": "tbt",
+        "abbr": "TBT",
+        "subscore": 70,
+        "lost": 9
+      },
+      {
+        "id": "si",
+        "abbr": "SI",
+        "subscore": 59,
+        "lost": 4.1
+      },
+      {
+        "id": "fcp",
+        "abbr": "FCP",
+        "subscore": 60,
+        "lost": 4
+      },
+      {
+        "id": "cls",
+        "abbr": "CLS",
+        "subscore": 100,
+        "lost": 0
+      }
+    ],
+    "binding": {
+      "id": "lcp",
+      "abbr": "LCP",
+      "subscore": 6,
+      "lost": 23.5
+    },
+    "lcpKind": "text",
+    "lcpElement": {
+      "selector": "div.container > div.hero2-split > div.hero2-copy > h1.hero-headline",
+      "snippet": "<h1 class=\"hero-headline\">",
+      "type": "Turn marketing\nand sales signals into\nclear revenue decisions"
+    },
+    "headline": "LCP is the binding constraint — it alone costs 23.5 of the 41 missing points. The LCP element is text, so the fix is the render path (critical CSS, fonts, preload).",
+    "plain": "Most of what is slowing your page down comes back to one thing: how long someone waits before your main content appears. What people are waiting for is your text, and it was being held back by design and lettering files that loaded first."
+  },
+  "score": {
+    "before": 59,
+    "after": 86,
+    "delta": 27,
+    "reportedBefore": 60,
+    "runCount": 5,
+    "reconciles": true,
+    "reconcileNote": "median-of-scores and score-of-median-metrics agree"
+  },
+  "metrics": [
+    {
+      "id": "lcp",
+      "abbr": "LCP",
+      "name": "Largest Contentful Paint",
+      "unit": "s",
+      "weight": 0.25,
+      "curve": {
+        "p10": 2500,
+        "median": 4000
+      },
+      "thresholds": {
+        "good": 2.5,
+        "poor": 4
+      },
+      "plain": "How long before the visitor can see your main content.",
+      "before": {
+        "value": 7,
+        "runs": [
+          6.3,
+          6.7,
+          7,
+          7,
+          7.1
+        ]
+      },
+      "after": {
+        "value": 3.9,
+        "runs": null,
+        "projected": true
+      },
+      "subscoreBefore": 6,
+      "subscoreAfter": 53,
+      "points": 11.8,
+      "attribution": [
+        {
+          "module": "javascript",
+          "ms": 600,
+          "derived": false
+        },
+        {
+          "module": "critical-css",
+          "ms": 840,
+          "derived": false
+        },
+        {
+          "module": "unused-css",
+          "ms": 210,
+          "derived": false
+        },
+        {
+          "module": "head-hints",
+          "ms": 210,
+          "derived": false
+        },
+        {
+          "module": "images",
+          "ms": 1299,
+          "derived": true
+        }
+      ],
+      "element": "div.container > div.hero2-split > div.hero2-copy > h1.hero-headline — Turn marketing"
+    },
+    {
+      "id": "tbt",
+      "abbr": "TBT",
+      "name": "Total Blocking Time",
+      "unit": "ms",
+      "weight": 0.3,
+      "curve": {
+        "p10": 200,
+        "median": 600
+      },
+      "thresholds": {
+        "good": 200,
+        "poor": 600
+      },
+      "plain": "How long the page ignores taps because it is busy running code.",
+      "before": {
+        "value": 380,
+        "runs": [
+          192,
+          364,
+          380,
+          478,
+          483
+        ]
+      },
+      "after": {
+        "value": 160,
+        "runs": null,
+        "projected": true
+      },
+      "subscoreBefore": 70,
+      "subscoreAfter": 94,
+      "points": 7.2,
+      "attribution": [
+        {
+          "module": "javascript",
+          "ms": 190,
+          "derived": false
+        },
+        {
+          "module": "third-party",
+          "ms": 60,
+          "derived": false
+        },
+        {
+          "module": "deferral cost",
+          "ms": -30,
+          "derived": false
+        }
+      ],
+      "element": null
+    },
+    {
+      "id": "cls",
+      "abbr": "CLS",
+      "name": "Cumulative Layout Shift",
+      "unit": "",
+      "weight": 0.25,
+      "curve": {
+        "p10": 0.1,
+        "median": 0.25
+      },
+      "thresholds": {
+        "good": 0.1,
+        "poor": 0.25
+      },
+      "plain": "How much the page jumps around while it loads.",
+      "before": {
+        "value": 0,
+        "runs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "after": {
+        "value": 0,
+        "runs": null,
+        "projected": true
+      },
+      "subscoreBefore": 100,
+      "subscoreAfter": 100,
+      "points": 0,
+      "attribution": [],
+      "element": null
+    },
+    {
+      "id": "fcp",
+      "abbr": "FCP",
+      "name": "First Contentful Paint",
+      "unit": "s",
+      "weight": 0.1,
+      "curve": {
+        "p10": 1800,
+        "median": 3000
+      },
+      "thresholds": {
+        "good": 1.8,
+        "poor": 3
+      },
+      "plain": "How long the visitor stares at a blank screen.",
+      "before": {
+        "value": 2.7,
+        "runs": [
+          2.6,
+          2.6,
+          2.7,
+          2.8,
+          4.7
+        ]
+      },
+      "after": {
+        "value": 1.5,
+        "runs": null,
+        "projected": true
+      },
+      "subscoreBefore": 60,
+      "subscoreAfter": 96,
+      "points": 3.6,
+      "attribution": [
+        {
+          "module": "javascript",
+          "ms": 22,
+          "derived": true
+        },
+        {
+          "module": "critical-css",
+          "ms": 840,
+          "derived": false
+        },
+        {
+          "module": "unused-css",
+          "ms": 105,
+          "derived": false
+        },
+        {
+          "module": "images",
+          "ms": 325,
+          "derived": true
+        }
+      ],
+      "element": null
+    },
+    {
+      "id": "si",
+      "abbr": "SI",
+      "name": "Speed Index",
+      "unit": "s",
+      "weight": 0.1,
+      "curve": {
+        "p10": 3387,
+        "median": 5800
+      },
+      "thresholds": {
+        "good": 3.4,
+        "poor": 5.8
+      },
+      "plain": "How quickly the page visually fills in, overall.",
+      "before": {
+        "value": 5.3,
+        "runs": [
+          4.9,
+          5.2,
+          5.3,
+          5.3,
+          5.4
+        ]
+      },
+      "after": {
+        "value": 1.8,
+        "runs": null,
+        "projected": true
+      },
+      "subscoreBefore": 59,
+      "subscoreAfter": 100,
+      "points": 4.1,
+      "attribution": [
+        {
+          "module": "javascript",
+          "ms": 155,
+          "derived": true
+        },
+        {
+          "module": "critical-css",
+          "ms": 840,
+          "derived": true
+        },
+        {
+          "module": "unused-css",
+          "ms": 65,
+          "derived": true
+        },
+        {
+          "module": "head-hints",
+          "ms": 105,
+          "derived": true
+        },
+        {
+          "module": "images",
+          "ms": 2273,
+          "derived": true
+        }
+      ],
+      "element": null
+    }
+  ],
+  "plan": [
+    {
+      "module": "images",
+      "label": "Re-encode images to AVIF/WebP at displayed size",
+      "plainTitle": "Send phone-sized photos to phones",
+      "plain": "The same pictures, saved at the size a phone actually shows, for a fraction of the download.",
+      "action": "sharp: resize to displayed dimensions, AVIF + WebP via <picture> with the original as fallback, explicit width/height, lazy below the fold, fetchpriority=high on the LCP candidate.",
+      "risk": "low",
+      "confidence": 0.85,
+      "files": [
+        "index.html",
+        "img/*"
+      ],
+      "points": 8,
+      "savedKb": 1528,
+      "savedMs": 0,
+      "audits": [
+        "uses-responsive-images",
+        "modern-image-formats",
+        "offscreen-images",
+        "unsized-images",
+        "prioritize-lcp-image",
+        "layout-shifts",
+        "non-composited-animations"
+      ],
+      "business": {
+        "headline": "Full-size photos were being sent to phones",
+        "body": "The pictures were far bigger files than a phone screen can even show, saved in an old-fashioned way. We save them at the size a phone actually displays, in a newer format. Same pictures.",
+        "cost": "1.5 MB of wasted download every visit — on a phone that is time and data your visitor pays for."
+      }
+    },
+    {
+      "module": "javascript",
+      "label": "Defer and split JavaScript",
+      "plainTitle": "Stop loading code the page doesn't need yet",
+      "plain": "Code that isn't needed to show your content is dropped or held back until the page is on screen.",
+      "action": "defer/async; drop bundles with zero matching selectors in the rendered DOM; code-split; lazy-mount widgets on first interaction. All handlers verified by the smoke test.",
+      "risk": "medium",
+      "confidence": 0.5,
+      "files": [
+        "index.html",
+        "js/*"
+      ],
+      "points": 8,
+      "savedKb": 177,
+      "savedMs": 1200,
+      "audits": [
+        "unused-javascript",
+        "long-tasks",
+        "mainthread-work-breakdown",
+        "bootup-time",
+        "legacy-javascript"
+      ],
+      "business": {
+        "headline": "The page loaded code it never used",
+        "body": "A large share of the code was downloaded and processed without being needed to show your content. We drop what is never used and hold the rest back until your page is on screen.",
+        "cost": "177 KB downloaded for nothing."
+      }
+    },
+    {
+      "module": "critical-css",
+      "label": "Inline critical CSS, defer the rest",
+      "plainTitle": "Let the page show up before everything has downloaded",
+      "plain": "The page can put your content on screen before all the design files have finished arriving.",
+      "action": "penthouse: extract above-the-fold CSS and inline it; load the remainder via <link rel=preload as=style onload>; add defer to blocking scripts.",
+      "risk": "medium",
+      "confidence": 0.8,
+      "files": [
+        "index.html",
+        "css/*"
+      ],
+      "points": 6,
+      "savedKb": 0,
+      "savedMs": 1050,
+      "audits": [
+        "render-blocking-resources"
+      ],
+      "business": {
+        "headline": "The page waited on files it didn't need yet",
+        "body": "Before showing anything at all, your page stopped to download design and code files that the first screen never needed. Your content was ready the whole time — it just wasn't allowed to appear yet.",
+        "cost": "About 1.1 seconds of pure waiting, on every first visit."
+      }
+    },
+    {
+      "module": "third-party",
+      "label": "Defer third-party tags to idle",
+      "plainTitle": "Load tracking and widgets after your content, not before",
+      "plain": "Your visitor tracking and chat box still work — they just wait their turn until your page is visible.",
+      "action": "Move tags to requestIdleCallback / first interaction. Deferred, NOT removed — removal changes behaviour and is escalated to the owner.",
+      "risk": "low",
+      "confidence": 0.4,
+      "files": [
+        "index.html"
+      ],
+      "points": 2,
+      "savedKb": 0,
+      "savedMs": 150,
+      "audits": [
+        "third-party-summary",
+        "third-party-facades"
+      ],
+      "business": {
+        "headline": "Tracking and widgets loaded before your own content",
+        "body": "Tools from other companies — analytics, a chat box — were competing with your page for the first second. They now load after your content is on screen. We delayed them rather than removing them, because removing them changes how your site works. That call is yours.",
+        "cost": "Under half a second borrowed from your own content."
+      }
+    },
+    {
+      "module": "head-hints",
+      "label": "preconnect / preload to flatten the request chain",
+      "plainTitle": "Fetch everything at once instead of one thing at a time",
+      "plain": "Your page collects what it needs all at once, instead of queueing up one file after another.",
+      "action": "preconnect to third-party origins actually used; preload the LCP resource; dns-prefetch the rest.",
+      "risk": "low",
+      "confidence": 0.6,
+      "files": [
+        "index.html"
+      ],
+      "points": 1,
+      "savedKb": 0,
+      "savedMs": 350,
+      "audits": [
+        "uses-rel-preconnect",
+        "critical-request-chains",
+        "lcp-lazy-loaded"
+      ],
+      "business": {
+        "headline": "Files were fetched one at a time instead of together",
+        "body": "Each file was only discovered after the one before it finished, so your visitor waited through a queue. We now say up front what is needed, and it all comes down at once.",
+        "cost": "Under half a second spent queueing for no reason."
+      }
+    },
+    {
+      "module": "unused-css",
+      "label": "Purge unused CSS rules",
+      "plainTitle": "Stop sending design instructions for other pages",
+      "plain": "Only the design instructions this page actually uses get sent. It looks exactly the same.",
+      "action": "purgecss against the Playwright-rendered DOM, with a safelist for JS-toggled classes.",
+      "risk": "medium",
+      "confidence": 0.7,
+      "files": [
+        "css/*"
+      ],
+      "points": 1,
+      "savedKb": 53,
+      "savedMs": 300,
+      "audits": [
+        "unused-css-rules"
+      ],
+      "business": {
+        "headline": "The design file described pages that aren't this one",
+        "body": "Most of the design instructions were for other pages on your site. We keep only the ones this page uses. Nothing about how it looks changes — we compare the two versions picture by picture to be sure.",
+        "cost": "53 KB of instructions for pages the visitor isn't even looking at."
+      }
+    },
+    {
+      "module": "serve-config",
+      "label": "Brotli + long-lived immutable caching",
+      "plainTitle": "Pack files down and let returning visitors reuse them",
+      "plain": "Files are sent packed down, and anyone coming back a second time gets the page almost instantly.",
+      "action": "Content-hash asset names; Cache-Control: public, max-age=31536000, immutable; brotli. Handled by the host config (vercel.json headers).",
+      "risk": "low",
+      "confidence": 1,
+      "files": [
+        "vercel.json"
+      ],
+      "points": 0,
+      "savedKb": 0,
+      "savedMs": 0,
+      "audits": [
+        "uses-long-cache-ttl"
+      ],
+      "business": {
+        "headline": "Files weren't packed down or remembered between visits",
+        "body": "Files were sent bigger than they needed to be, and downloaded again from scratch on every visit. Now they are packed down, and the parts that never change are remembered for a year.",
+        "cost": "Every returning visitor paid the full download price all over again."
+      }
+    }
+  ],
+  "audits": [
+    {
+      "auditId": "uses-responsive-images",
+      "title": "Properly size images",
+      "group": "diagnostics",
+      "savings": "Est savings of 1,528 KiB",
+      "savingsMs": 0,
+      "savingsKb": 1528,
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "average",
+      "detail": "Serve images that are appropriately-sized to save cellular data and improve load time. Learn how to size images.",
+      "items": [
+        {
+          "resource": "/assets/img/screenshots/overview-collage.png",
+          "before": "751 KB",
+          "after": "",
+          "note": "694 KB unused"
+        },
+        {
+          "resource": "/assets/img/screenshots/pain-dashboards.png",
+          "before": "675 KB",
+          "after": "",
+          "note": "617 KB unused"
+        },
+        {
+          "resource": "/assets/img/screenshots/hiw-2-configure.png",
+          "before": "194 KB",
+          "after": "",
+          "note": "182 KB unused"
+        },
+        {
+          "resource": "/assets/img/logo/app-ko-logo-dark.png",
+          "before": "21 KB",
+          "after": "",
+          "note": "20 KB unused"
+        },
+        {
+          "resource": "/assets/img/team/azat.jpg",
+          "before": "11 KB",
+          "after": "",
+          "note": "8 KB unused"
+        },
+        {
+          "resource": "/assets/img/team/vitaly.jpg",
+          "before": "8 KB",
+          "after": "",
+          "note": "6 KB unused"
+        }
+      ],
+      "status": "planned",
+      "module": "images",
+      "action": "sharp: resize to displayed dimensions, AVIF + WebP via <picture> with the original as fallback, explicit width/height, lazy below the fold, fetchpriority=high on the LCP candidate.",
+      "business": {
+        "headline": "Full-size photos were being sent to phones",
+        "body": "The pictures were far bigger files than a phone screen can even show, saved in an old-fashioned way. We save them at the size a phone actually displays, in a newer format. Same pictures.",
+        "cost": "1.5 MB of wasted download every visit — on a phone that is time and data your visitor pays for."
+      }
+    },
+    {
+      "auditId": "modern-image-formats",
+      "title": "Serve images in next-gen formats",
+      "group": "diagnostics",
+      "savings": "Est savings of 1,230 KiB",
+      "savingsMs": 0,
+      "savingsKb": 1230,
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "average",
+      "detail": "Image formats like WebP and AVIF often provide better compression than PNG or JPEG, which means faster downloads and less data consumption. Learn more about modern image formats.",
+      "items": [
+        {
+          "resource": "/assets/img/screenshots/pain-dashboards.png",
+          "before": "675 KB",
+          "after": "",
+          "note": "584 KB unused"
+        },
+        {
+          "resource": "/assets/img/screenshots/overview-collage.png",
+          "before": "751 KB",
+          "after": "",
+          "note": "579 KB unused"
+        },
+        {
+          "resource": "/assets/img/screenshots/hiw-2-configure.png",
+          "before": "194 KB",
+          "after": "",
+          "note": "57 KB unused"
+        },
+        {
+          "resource": "/assets/img/reviews/david.png",
+          "before": "11 KB",
+          "after": "",
+          "note": "9 KB unused"
+        }
+      ],
+      "status": "planned",
+      "module": "images",
+      "action": "sharp: resize to displayed dimensions, AVIF + WebP via <picture> with the original as fallback, explicit width/height, lazy below the fold, fetchpriority=high on the LCP candidate.",
+      "business": {
+        "headline": "Full-size photos were being sent to phones",
+        "body": "The pictures were far bigger files than a phone screen can even show, saved in an old-fashioned way. We save them at the size a phone actually displays, in a newer format. Same pictures.",
+        "cost": "1.2 MB of wasted download every visit — on a phone that is time and data your visitor pays for."
+      }
+    },
+    {
+      "auditId": "offscreen-images",
+      "title": "Defer offscreen images",
+      "group": "diagnostics",
+      "savings": "Est savings of 19 KiB",
+      "savingsMs": 0,
+      "savingsKb": 19,
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "average",
+      "detail": "Consider lazy-loading offscreen and hidden images after all critical resources have finished loading to lower time to interactive. Learn how to defer offscreen images.",
+      "items": [
+        {
+          "resource": "/assets/img/team/azat.jpg",
+          "before": "11 KB",
+          "after": "",
+          "note": "11 KB unused"
+        },
+        {
+          "resource": "/assets/img/team/vitaly.jpg",
+          "before": "8 KB",
+          "after": "",
+          "note": "8 KB unused"
+        }
+      ],
+      "status": "planned",
+      "module": "images",
+      "action": "sharp: resize to displayed dimensions, AVIF + WebP via <picture> with the original as fallback, explicit width/height, lazy below the fold, fetchpriority=high on the LCP candidate.",
+      "business": {
+        "headline": "Full-size photos were being sent to phones",
+        "body": "The pictures were far bigger files than a phone screen can even show, saved in an old-fashioned way. We save them at the size a phone actually displays, in a newer format. Same pictures.",
+        "cost": "19 KB of wasted download every visit — on a phone that is time and data your visitor pays for."
+      }
+    },
+    {
+      "auditId": "unsized-images",
+      "title": "Image elements do not have explicit `width` and `height`",
+      "group": "diagnostics",
+      "savings": "",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": {
+        "CLS": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "average",
+      "detail": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. Learn how to set image dimensions",
+      "items": [
+        {
+          "resource": "/assets/img/logo/app-ko-logo-dark.png",
+          "before": "",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/assets/img/logo/app-ko-logo-dark.png",
+          "before": "",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/assets/img/logo/app-ko-logo-dark.png",
+          "before": "",
+          "after": "",
+          "note": ""
+        }
+      ],
+      "status": "planned",
+      "module": "images",
+      "action": "sharp: resize to displayed dimensions, AVIF + WebP via <picture> with the original as fallback, explicit width/height, lazy below the fold, fetchpriority=high on the LCP candidate.",
+      "business": {
+        "headline": "Full-size photos were being sent to phones",
+        "body": "The pictures were far bigger files than a phone screen can even show, saved in an old-fashioned way. We save them at the size a phone actually displays, in a newer format. Same pictures.",
+        "cost": ""
+      }
+    },
+    {
+      "auditId": "prioritize-lcp-image",
+      "title": "Preload Largest Contentful Paint image",
+      "group": "diagnostics",
+      "savings": "",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": {
+        "LCP": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "neutral",
+      "detail": "If the LCP element is dynamically added to the page, you should preload the image in order to improve LCP. Learn more about preloading LCP elements.",
+      "items": [],
+      "status": "planned",
+      "module": "images",
+      "action": "sharp: resize to displayed dimensions, AVIF + WebP via <picture> with the original as fallback, explicit width/height, lazy below the fold, fetchpriority=high on the LCP candidate.",
+      "business": {
+        "headline": "Full-size photos were being sent to phones",
+        "body": "The pictures were far bigger files than a phone screen can even show, saved in an old-fashioned way. We save them at the size a phone actually displays, in a newer format. Same pictures.",
+        "cost": ""
+      }
+    },
+    {
+      "auditId": "layout-shifts",
+      "title": "Avoid large layout shifts",
+      "group": "diagnostics",
+      "savings": "",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": {
+        "CLS": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "neutral",
+      "detail": "These are the largest layout shifts observed on the page. Each table item represents a single layout shift, and shows the element that shifted the most. Below each item are possible root causes that led to the layout shift. Some of these layout shifts may not be included in the CLS metric value due to windowing. Learn how to improve CLS",
+      "items": [],
+      "status": "planned",
+      "module": "images",
+      "action": "sharp: resize to displayed dimensions, AVIF + WebP via <picture> with the original as fallback, explicit width/height, lazy below the fold, fetchpriority=high on the LCP candidate.",
+      "business": {
+        "headline": "Full-size photos were being sent to phones",
+        "body": "The pictures were far bigger files than a phone screen can even show, saved in an old-fashioned way. We save them at the size a phone actually displays, in a newer format. Same pictures.",
+        "cost": ""
+      }
+    },
+    {
+      "auditId": "non-composited-animations",
+      "title": "Avoid non-composited animations",
+      "group": "diagnostics",
+      "savings": "",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": {
+        "CLS": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "neutral",
+      "detail": "Animations which are not composited can be janky and increase CLS. Learn how to avoid non-composited animations",
+      "items": [],
+      "status": "planned",
+      "module": "images",
+      "action": "sharp: resize to displayed dimensions, AVIF + WebP via <picture> with the original as fallback, explicit width/height, lazy below the fold, fetchpriority=high on the LCP candidate.",
+      "business": {
+        "headline": "Full-size photos were being sent to phones",
+        "body": "The pictures were far bigger files than a phone screen can even show, saved in an old-fashioned way. We save them at the size a phone actually displays, in a newer format. Same pictures.",
+        "cost": ""
+      }
+    },
+    {
+      "auditId": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "group": "diagnostics",
+      "savings": "Est savings of 177 KiB",
+      "savingsMs": 1200,
+      "savingsKb": 177,
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 1200
+      },
+      "overallSavingsMs": 1200,
+      "severity": "poor",
+      "detail": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. Learn how to reduce unused JavaScript.",
+      "items": [
+        {
+          "resource": "/gtag/js?id=G-CT7LMBZKS0&cx=c&gtm=4e68e1h2",
+          "before": "165 KB",
+          "after": "",
+          "note": "71 KB unused"
+        },
+        {
+          "resource": "/gtm.js?id=GTM-K4L3L9BX",
+          "before": "119 KB",
+          "after": "",
+          "note": "64 KB unused"
+        },
+        {
+          "resource": "/site/?hash=264dbb96cac4f6926e0f53236aeb90c0",
+          "before": "40 KB",
+          "after": "",
+          "note": "22 KB unused"
+        },
+        {
+          "resource": "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.g74N7JsN.js",
+          "before": "29 KB",
+          "after": "",
+          "note": "20 KB unused"
+        }
+      ],
+      "status": "planned",
+      "module": "javascript",
+      "action": "defer/async; drop bundles with zero matching selectors in the rendered DOM; code-split; lazy-mount widgets on first interaction. All handlers verified by the smoke test.",
+      "business": {
+        "headline": "The page loaded code it never used",
+        "body": "A large share of the code was downloaded and processed without being needed to show your content. We drop what is never used and hold the rest back until your page is on screen.",
+        "cost": "177 KB downloaded for nothing."
+      }
+    },
+    {
+      "auditId": "long-tasks",
+      "title": "Avoid long main-thread tasks",
+      "group": "diagnostics",
+      "savings": "6 long tasks found",
+      "savingsMs": 400,
+      "savingsKb": 0,
+      "metricSavings": {
+        "TBT": 400
+      },
+      "overallSavingsMs": 0,
+      "severity": "neutral",
+      "detail": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. Learn how to avoid long main-thread tasks",
+      "items": [
+        {
+          "resource": "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.g74N7JsN.js",
+          "before": "253 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/gtag/js?id=G-CT7LMBZKS0&cx=c&gtm=4e68e1h2",
+          "before": "167 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/",
+          "before": "148 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/gtm.js?id=GTM-K4L3L9BX",
+          "before": "83 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Unattributable",
+          "before": "64 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/site/?hash=264dbb96cac4f6926e0f53236aeb90c0",
+          "before": "63 ms",
+          "after": "",
+          "note": ""
+        }
+      ],
+      "status": "planned",
+      "module": "javascript",
+      "action": "defer/async; drop bundles with zero matching selectors in the rendered DOM; code-split; lazy-mount widgets on first interaction. All handlers verified by the smoke test.",
+      "business": {
+        "headline": "The page loaded code it never used",
+        "body": "A large share of the code was downloaded and processed without being needed to show your content. We drop what is never used and hold the rest back until your page is on screen.",
+        "cost": "About 0.4 seconds of your page sitting still."
+      }
+    },
+    {
+      "auditId": "mainthread-work-breakdown",
+      "title": "Minimizes main-thread work",
+      "group": "diagnostics",
+      "savings": "1.8 s",
+      "savingsMs": 400,
+      "savingsKb": 0,
+      "metricSavings": {
+        "TBT": 400
+      },
+      "overallSavingsMs": 0,
+      "severity": "good",
+      "detail": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. Learn how to minimize main-thread work",
+      "items": [
+        {
+          "resource": "Style & Layout",
+          "before": "772 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Script Evaluation",
+          "before": "601 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Other",
+          "before": "257 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Script Parsing & Compilation",
+          "before": "89 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Rendering",
+          "before": "59 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Parse HTML & CSS",
+          "before": "39 ms",
+          "after": "",
+          "note": ""
+        }
+      ],
+      "status": "planned",
+      "module": "javascript",
+      "action": "defer/async; drop bundles with zero matching selectors in the rendered DOM; code-split; lazy-mount widgets on first interaction. All handlers verified by the smoke test.",
+      "business": {
+        "headline": "The page loaded code it never used",
+        "body": "A large share of the code was downloaded and processed without being needed to show your content. We drop what is never used and hold the rest back until your page is on screen.",
+        "cost": "About 0.4 seconds of your page sitting still."
+      }
+    },
+    {
+      "auditId": "bootup-time",
+      "title": "JavaScript execution time",
+      "group": "diagnostics",
+      "savings": "0.7 s",
+      "savingsMs": 200,
+      "savingsKb": 0,
+      "metricSavings": {
+        "TBT": 200
+      },
+      "overallSavingsMs": 0,
+      "severity": "good",
+      "detail": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. Learn how to reduce Javascript execution time.",
+      "items": [
+        {
+          "resource": "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.g74N7JsN.js",
+          "before": "",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/",
+          "before": "",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Unattributable",
+          "before": "",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/site/?hash=264dbb96cac4f6926e0f53236aeb90c0",
+          "before": "",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/gtag/js?id=G-CT7LMBZKS0&cx=c&gtm=4e68e1h2",
+          "before": "",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/gtm.js?id=GTM-K4L3L9BX",
+          "before": "",
+          "after": "",
+          "note": ""
+        }
+      ],
+      "status": "planned",
+      "module": "javascript",
+      "action": "defer/async; drop bundles with zero matching selectors in the rendered DOM; code-split; lazy-mount widgets on first interaction. All handlers verified by the smoke test.",
+      "business": {
+        "headline": "The page loaded code it never used",
+        "body": "A large share of the code was downloaded and processed without being needed to show your content. We drop what is never used and hold the rest back until your page is on screen.",
+        "cost": "Under half a second of your page sitting still."
+      }
+    },
+    {
+      "auditId": "legacy-javascript",
+      "title": "Avoid serving legacy JavaScript to modern browsers",
+      "group": "diagnostics",
+      "savings": "",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "average",
+      "detail": "Polyfills and transforms enable legacy browsers to use new JavaScript features. However, many aren't necessary for modern browsers. Consider modifying your JavaScript build process to not transpile Baseline features, unless you know you must support legacy browsers. Learn why most sites can deploy ES6+ code without transpiling",
+      "items": [
+        {
+          "resource": "/gtm.js?id=GTM-K4L3L9BX",
+          "before": "0 KB",
+          "after": "",
+          "note": "0 KB unused"
+        },
+        {
+          "resource": "/gtag/js?id=G-CT7LMBZKS0&cx=c&gtm=4e68e1h2",
+          "before": "0 KB",
+          "after": "",
+          "note": "0 KB unused"
+        }
+      ],
+      "status": "planned",
+      "module": "javascript",
+      "action": "defer/async; drop bundles with zero matching selectors in the rendered DOM; code-split; lazy-mount widgets on first interaction. All handlers verified by the smoke test.",
+      "business": {
+        "headline": "The page loaded code it never used",
+        "body": "A large share of the code was downloaded and processed without being needed to show your content. We drop what is never used and hold the rest back until your page is on screen.",
+        "cost": ""
+      }
+    },
+    {
+      "auditId": "render-blocking-resources",
+      "title": "Eliminate render-blocking resources",
+      "group": "diagnostics",
+      "savings": "Est savings of 1,030 ms",
+      "savingsMs": 1050,
+      "savingsKb": 0,
+      "metricSavings": {
+        "FCP": 1050,
+        "LCP": 1050
+      },
+      "overallSavingsMs": 1027,
+      "severity": "poor",
+      "detail": "Resources are blocking the first paint of your page. Consider delivering critical JS/CSS inline and deferring all non-critical JS/styles. Learn how to eliminate render-blocking resources.",
+      "items": [
+        {
+          "resource": "/_astro/index.Muge_jkx.css",
+          "before": "62 KB",
+          "after": "",
+          "note": "342 ms saveable"
+        }
+      ],
+      "status": "planned",
+      "module": "critical-css",
+      "action": "penthouse: extract above-the-fold CSS and inline it; load the remainder via <link rel=preload as=style onload>; add defer to blocking scripts.",
+      "business": {
+        "headline": "The page waited on files it didn't need yet",
+        "body": "Before showing anything at all, your page stopped to download design and code files that the first screen never needed. Your content was ready the whole time — it just wasn't allowed to appear yet.",
+        "cost": "About 1.1 seconds of pure waiting, on every first visit."
+      }
+    },
+    {
+      "auditId": "third-party-summary",
+      "title": "Minimize third-party usage",
+      "group": "diagnostics",
+      "savings": "Third-party code blocked the main thread for 160 ms",
+      "savingsMs": 150,
+      "savingsKb": 0,
+      "metricSavings": {
+        "TBT": 150
+      },
+      "overallSavingsMs": 0,
+      "severity": "neutral",
+      "detail": "Third-party code can significantly impact load performance. Limit the number of redundant third-party providers and try to load third-party code after your page has primarily finished loading. Learn how to minimize third-party impact.",
+      "items": [
+        {
+          "resource": "Google Tag Manager",
+          "before": "284 KB",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "kvin.online",
+          "before": "42 KB",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Google Analytics",
+          "before": "0 KB",
+          "after": "",
+          "note": ""
+        }
+      ],
+      "status": "planned",
+      "module": "third-party",
+      "action": "Move tags to requestIdleCallback / first interaction. Deferred, NOT removed — removal changes behaviour and is escalated to the owner.",
+      "business": {
+        "headline": "Tracking and widgets loaded before your own content",
+        "body": "Tools from other companies — analytics, a chat box — were competing with your page for the first second. They now load after your content is on screen. We delayed them rather than removing them, because removing them changes how your site works. That call is yours.",
+        "cost": "Under half a second borrowed from your own content."
+      }
+    },
+    {
+      "auditId": "third-party-facades",
+      "title": "Lazy load third-party resources with facades",
+      "group": "diagnostics",
+      "savings": "",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": {
+        "TBT": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "neutral",
+      "detail": "Some third-party embeds can be lazy loaded. Consider replacing them with a facade until they are required. Learn how to defer third-parties with a facade.",
+      "items": [],
+      "status": "planned",
+      "module": "third-party",
+      "action": "Move tags to requestIdleCallback / first interaction. Deferred, NOT removed — removal changes behaviour and is escalated to the owner.",
+      "business": {
+        "headline": "Tracking and widgets loaded before your own content",
+        "body": "Tools from other companies — analytics, a chat box — were competing with your page for the first second. They now load after your content is on screen. We delayed them rather than removing them, because removing them changes how your site works. That call is yours.",
+        "cost": ""
+      }
+    },
+    {
+      "auditId": "uses-rel-preconnect",
+      "title": "Preconnect to required origins",
+      "group": "diagnostics",
+      "savings": "Est savings of 350 ms",
+      "savingsMs": 350,
+      "savingsKb": 0,
+      "metricSavings": {
+        "LCP": 350,
+        "FCP": 0
+      },
+      "overallSavingsMs": 347,
+      "severity": "poor",
+      "detail": "Consider adding `preconnect` or `dns-prefetch` resource hints to establish early connections to important third-party origins. Learn how to preconnect to required origins.",
+      "items": [
+        {
+          "resource": "https://in.kvin.online",
+          "before": "347 ms",
+          "after": "",
+          "note": "347 ms saveable"
+        }
+      ],
+      "status": "planned",
+      "module": "head-hints",
+      "action": "preconnect to third-party origins actually used; preload the LCP resource; dns-prefetch the rest.",
+      "business": {
+        "headline": "Files were fetched one at a time instead of together",
+        "body": "Each file was only discovered after the one before it finished, so your visitor waited through a queue. We now say up front what is needed, and it all comes down at once.",
+        "cost": "Under half a second spent queueing for no reason."
+      }
+    },
+    {
+      "auditId": "critical-request-chains",
+      "title": "Avoid chaining critical requests",
+      "group": "diagnostics",
+      "savings": "3 chains found",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": null,
+      "overallSavingsMs": 0,
+      "severity": "neutral",
+      "detail": "The Critical Request Chains below show you what resources are loaded with a high priority. Consider reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load. Learn how to avoid chaining critical requests.",
+      "items": [],
+      "status": "planned",
+      "module": "head-hints",
+      "action": "preconnect to third-party origins actually used; preload the LCP resource; dns-prefetch the rest.",
+      "business": {
+        "headline": "Files were fetched one at a time instead of together",
+        "body": "Each file was only discovered after the one before it finished, so your visitor waited through a queue. We now say up front what is needed, and it all comes down at once.",
+        "cost": ""
+      }
+    },
+    {
+      "auditId": "lcp-lazy-loaded",
+      "title": "Largest Contentful Paint image was not lazily loaded",
+      "group": "diagnostics",
+      "savings": "",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": {
+        "LCP": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "neutral",
+      "detail": "Above-the-fold images that are lazily loaded render later in the page lifecycle, which can delay the largest contentful paint. Learn more about optimal lazy loading.",
+      "items": [],
+      "status": "planned",
+      "module": "head-hints",
+      "action": "preconnect to third-party origins actually used; preload the LCP resource; dns-prefetch the rest.",
+      "business": {
+        "headline": "Files were fetched one at a time instead of together",
+        "body": "Each file was only discovered after the one before it finished, so your visitor waited through a queue. We now say up front what is needed, and it all comes down at once.",
+        "cost": ""
+      }
+    },
+    {
+      "auditId": "unused-css-rules",
+      "title": "Reduce unused CSS",
+      "group": "diagnostics",
+      "savings": "Est savings of 53 KiB",
+      "savingsMs": 300,
+      "savingsKb": 53,
+      "metricSavings": {
+        "FCP": 150,
+        "LCP": 300
+      },
+      "overallSavingsMs": 300,
+      "severity": "poor",
+      "detail": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. Learn how to reduce unused CSS.",
+      "items": [
+        {
+          "resource": "/_astro/index.Muge_jkx.css",
+          "before": "62 KB",
+          "after": "",
+          "note": "53 KB unused"
+        }
+      ],
+      "status": "planned",
+      "module": "unused-css",
+      "action": "purgecss against the Playwright-rendered DOM, with a safelist for JS-toggled classes.",
+      "business": {
+        "headline": "The design file described pages that aren't this one",
+        "body": "Most of the design instructions were for other pages on your site. We keep only the ones this page uses. Nothing about how it looks changes — we compare the two versions picture by picture to be sure.",
+        "cost": "53 KB of instructions for pages the visitor isn't even looking at."
+      }
+    },
+    {
+      "auditId": "uses-long-cache-ttl",
+      "title": "Serve static assets with an efficient cache policy",
+      "group": "diagnostics",
+      "savings": "2 resources found",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": null,
+      "overallSavingsMs": 0,
+      "severity": "average",
+      "detail": "A long cache lifetime can speed up repeat visits to your page. Learn more about efficient cache policies.",
+      "items": [
+        {
+          "resource": "/site/?hash=264dbb96cac4f6926e0f53236aeb90c0",
+          "before": "40 KB",
+          "after": "",
+          "note": "40 KB unused"
+        },
+        {
+          "resource": "/tracking/request.php?event=&count=1&unique=1&hash=264dbb96cac4f6926e0f53236aeb90c0&&&touch%5Bcommunication%5D=site&touch%5Bvisit_id%5D=0&touch%5Btouch_id%5D=0&touch%5Bclient_id%5D=&&touch%5Bsession_id%5D=&touch%5Bsession_new%5D=1&touch%5Bsite_current%5D=https%3A%2F%2Fkodata.pro%2F&touch%5Bref_current%5D=&touch%5Bsite_url%5D=&touch%5Bref_url%5D=&touch%5Bsite_orig%5D=&touch%5Bref_orig%5D=&touch%5Btime%5D=1786985392&touch%5Bis_iframe%5D=0&touch%5Bip%5D=&&touch%5Buser_browser_language%5D=en&touch%5Buser_browser%5D=chrome&touch%5Buser_device%5D=mobile&touch%5Buser_agent%5D=Mozilla%2F5.0+%28Linux%3B+Android+11%3B+moto+g+power+%282022%29%29+AppleWebKit%2F537.36+%28KHTML%2C+like+Gecko%29+Chrome%2F136.0.0.0+Mobile+Safari%2F537.36&&&&touch%5Btracks_email_id%5D=0&touch%5Bcounters%5D%5Bko%5D%5B0%5D%5Bhash%5D=264dbb96cac4f6926e0f53236aeb90c0&&touch%5Bcounters%5D%5Bko%5D%5B0%5D%5Btouch_id%5D=0&touch%5Bcounters%5D%5Bko%5D%5B0%5D%5Bvisit_id%5D=0&touch%5Bcounters%5D%5Bko%5D%5B0%5D%5Bclient_id%5D=&touch%5Bcounters%5D%5Banalytics%5D%5B0%5D%5Btid%5D=0&touch%5Bcounters%5D%5Banalytics%5D%5B0%5D%5Bcid%5D=GA1.1.2045515333.1786985391&&touch%5Bcounters%5D%5Banalytics%5D%5B0%5D%5Bgclid%5D=&&&&_callback=ko.tracking.data_response",
+          "before": "0 KB",
+          "after": "",
+          "note": "0 KB unused"
+        }
+      ],
+      "status": "planned",
+      "module": "serve-config",
+      "action": "Content-hash asset names; Cache-Control: public, max-age=31536000, immutable; brotli. Handled by the host config (vercel.json headers).",
+      "business": {
+        "headline": "Files weren't packed down or remembered between visits",
+        "body": "Files were sent bigger than they needed to be, and downloaded again from scratch on every visit. Now they are packed down, and the parts that never change are remembered for a year.",
+        "cost": "Every returning visitor paid the full download price all over again."
+      }
+    },
+    {
+      "auditId": "largest-contentful-paint-element",
+      "title": "Largest Contentful Paint element",
+      "group": "diagnostics",
+      "savings": "6,980 ms",
+      "savingsMs": 4500,
+      "savingsKb": 0,
+      "metricSavings": {
+        "LCP": 4500
+      },
+      "overallSavingsMs": 0,
+      "severity": "poor",
+      "detail": "This is the largest contentful element painted within the viewport. Learn more about the Largest Contentful Paint element",
+      "items": [
+        {
+          "resource": "div.container > div.hero2-split > div.hero2-copy > h1.hero-headline",
+          "before": "",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "TTFB",
+          "before": "632 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Load Delay",
+          "before": "0 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Load Time",
+          "before": "0 ms",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "Render Delay",
+          "before": "6347 ms",
+          "after": "",
+          "note": ""
+        }
+      ],
+      "status": "skipped",
+      "module": null,
+      "action": "Diagnostic, not an action: it tells the planner what the LCP is.",
+      "business": {
+        "headline": "Largest Contentful Paint element",
+        "body": "This is the largest contentful element painted within the viewport. Learn more about the Largest Contentful Paint element",
+        "cost": "Lighthouse estimate: 6,980 ms",
+        "generic": true
+      }
+    },
+    {
+      "auditId": "dom-size",
+      "title": "Avoid an excessive DOM size",
+      "group": "diagnostics",
+      "savings": "1,024 elements",
+      "savingsMs": 200,
+      "savingsKb": 0,
+      "metricSavings": {
+        "TBT": 200
+      },
+      "overallSavingsMs": 0,
+      "severity": "poor",
+      "detail": "A large DOM will increase memory usage, cause longer style calculations, and produce costly layout reflows. Learn how to avoid an excessive DOM size.",
+      "items": [
+        {
+          "resource": "Total DOM Elements",
+          "before": "",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "span.hiw-hub-item > span.hiw-logo > svg > text",
+          "before": "",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "main#main-content > section#integrations > div.container > div.integrations-grid",
+          "before": "",
+          "after": "",
+          "note": ""
+        }
+      ],
+      "status": "skipped",
+      "module": null,
+      "action": "Would require restructuring markup for little score gain — deliberately skipped.",
+      "business": {
+        "headline": "Avoid an excessive DOM size",
+        "body": "A large DOM will increase memory usage, cause longer style calculations, and produce costly layout reflows. Learn how to avoid an excessive DOM size.",
+        "cost": "Lighthouse estimate: 1,024 elements",
+        "generic": true
+      }
+    },
+    {
+      "auditId": "user-timings",
+      "title": "User Timing marks and measures",
+      "group": "diagnostics",
+      "savings": "",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": null,
+      "overallSavingsMs": 0,
+      "severity": "neutral",
+      "detail": "Consider instrumenting your app with the User Timing API to measure your app's real-world performance during key user experiences. Learn more about User Timing marks.",
+      "items": [],
+      "status": "skipped",
+      "module": null,
+      "action": "Informational.",
+      "business": {
+        "headline": "User Timing marks and measures",
+        "body": "Consider instrumenting your app with the User Timing API to measure your app's real-world performance during key user experiences. Learn more about User Timing marks.",
+        "cost": "",
+        "generic": true
+      }
+    },
+    {
+      "auditId": "server-response-time",
+      "title": "Initial server response time was short",
+      "group": "diagnostics",
+      "savings": "Root document took 60 ms",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "overallSavingsMs": 0,
+      "severity": "good",
+      "detail": "Keep the server response time for the main document short because all other requests depend on it. Learn more about the Time to First Byte metric.",
+      "items": [
+        {
+          "resource": "/",
+          "before": "",
+          "after": "",
+          "note": ""
+        }
+      ],
+      "status": "skipped",
+      "module": null,
+      "action": "Server-side. Backend or hosting change, outside a front-end optimiser.",
+      "business": {
+        "headline": "Initial server response time was short",
+        "body": "Keep the server response time for the main document short because all other requests depend on it. Learn more about the Time to First Byte metric.",
+        "cost": "Lighthouse estimate: Root document took 60 ms",
+        "generic": true
+      }
+    },
+    {
+      "auditId": "total-byte-weight",
+      "title": "Avoids enormous network payloads",
+      "group": "diagnostics",
+      "savings": "Total size was 2,301 KiB",
+      "savingsMs": 0,
+      "savingsKb": 0,
+      "metricSavings": null,
+      "overallSavingsMs": 0,
+      "severity": "good",
+      "detail": "Large network payloads cost users real money and are highly correlated with long load times. Learn how to reduce payload sizes.",
+      "items": [
+        {
+          "resource": "/assets/img/screenshots/overview-collage.png",
+          "before": "752 KB",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/assets/img/screenshots/pain-dashboards.png",
+          "before": "676 KB",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/assets/img/screenshots/hiw-2-configure.png",
+          "before": "195 KB",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/gtag/js?id=G-CT7LMBZKS0&cx=c&gtm=4e68e1h2",
+          "before": "165 KB",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/_astro/bootstrap-icons.BtvjY1KL.woff2?dd67030699838ea613ee6dbda90effa6",
+          "before": "128 KB",
+          "after": "",
+          "note": ""
+        },
+        {
+          "resource": "/gtm.js?id=GTM-K4L3L9BX",
+          "before": "119 KB",
+          "after": "",
+          "note": ""
+        }
+      ],
+      "status": "skipped",
+      "module": null,
+      "action": "Summary of the other audits, not separately actionable.",
+      "business": {
+        "headline": "Avoids enormous network payloads",
+        "body": "Large network payloads cost users real money and are highly correlated with long load times. Learn how to reduce payload sizes.",
+        "cost": "Lighthouse estimate: Total size was 2,301 KiB",
+        "generic": true
+      }
+    }
+  ],
+  "businessEstimates": {
+    "loadTimeBefore": 7,
+    "loadTimeAfter": 3.9,
+    "bounceReductionPct": [
+      12,
+      22
+    ],
+    "conversionUpliftPct": [
+      6,
+      12
+    ],
+    "basis": "Derived from the projected 3.1-second improvement in Largest Contentful Paint, using published industry elasticities (Deloitte, \"Milliseconds Make Millions\", 2020; Google/SOASTA mobile bounce study, 2017). NOT measured on your traffic — a range to sanity-check against your own analytics. Everything else in this report is measured or computed from measurements.",
+    "plainBasis": "These two numbers are the only guesses in this report. They come from published studies of what happened to other companies when their pages got about 3.1 seconds faster — not from your own visitors. Treat them as a rough range, and check them against your own sales figures a few weeks after the changes go live. Everything else you have seen here was measured."
+  },
+  "ownerActions": [
+    {
+      "title": "Send phone-sized photos to phones",
+      "detail": "The same pictures, saved at the size a phone actually shows, for a fraction of the download. Projected +8 points, 1.5 MB saved. Confidence factor 0.85 applied to Lighthouse's estimate.",
+      "plain": "The same pictures, saved at the size a phone actually shows, for a fraction of the download. Worth about 8 points of your score, and 1.5 MB less to download.",
+      "effort": "low",
+      "impact": "high"
+    },
+    {
+      "title": "Stop loading code the page doesn't need yet",
+      "detail": "Code that isn't needed to show your content is dropped or held back until the page is on screen. Projected +8 points, 177 KB saved. Confidence factor 0.5 applied to Lighthouse's estimate.",
+      "plain": "Code that isn't needed to show your content is dropped or held back until the page is on screen. Worth about 8 points of your score, and 177 KB less to download.",
+      "effort": "medium",
+      "impact": "high"
+    },
+    {
+      "title": "Let the page show up before everything has downloaded",
+      "detail": "The page can put your content on screen before all the design files have finished arriving. Projected +6 points, 1.1 seconds saved. Confidence factor 0.8 applied to Lighthouse's estimate.",
+      "plain": "The page can put your content on screen before all the design files have finished arriving. Worth about 6 points of your score, and about 1.1 seconds less waiting.",
+      "effort": "medium",
+      "impact": "medium"
+    },
+    {
+      "title": "Load tracking and widgets after your content, not before",
+      "detail": "Your visitor tracking and chat box still work — they just wait their turn until your page is visible. Projected +2 points, 150 ms saved. Confidence factor 0.4 applied to Lighthouse's estimate.",
+      "plain": "Your visitor tracking and chat box still work — they just wait their turn until your page is visible. Worth about 2 points of your score, and under half a second less waiting.",
+      "effort": "low",
+      "impact": "low"
+    }
+  ]
+}

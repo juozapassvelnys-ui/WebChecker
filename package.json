@@ -1,0 +1,13 @@
+{
+  "name": "velo-speed-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI website speed agent — measure, diagnose, optimize, redeploy, prove it.",
+  "scripts": {
+    "serve": "node engine/serve.js",
+    "measure": "node engine/measure.js https://kodata.pro/ --runs 5 --label before",
+    "measure:local": "node engine/measure.js https://kodata.pro/ --runs 5 --label before --local",
+    "measure:after": "node engine/measure.js $VELO_MIRROR_URL --runs 5 --label after"
+  },
+  "engines": { "node": ">=18" }
+}

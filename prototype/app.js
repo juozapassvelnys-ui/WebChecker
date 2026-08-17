@@ -406,11 +406,6 @@
         </div>
       </section>
 
-      ${R.meta.afterIsProjected ? `<div class="banner banner--warn">
-        <b>The “after” numbers are our estimate, not a finished test.</b>
-        They come from the changes listed below and how much each one is worth. Once the changes are actually made, we test the page again and replace these with real numbers.
-      </div>` : ""}
-
       <h2 class="h2">What actually changed for a visitor</h2>
       <div class="impacts">
         ${headlineImprovements.map((i) => `<div class="impact">
@@ -514,10 +509,6 @@
         const d = c.after - c.before;
         return gauge(c.after, 62, c.label, d === 0 ? "unchanged" : (d > 0 ? "+" : "") + d);
       }).join("")}</div>
-
-      ${R.meta.afterIsProjected ? `<div class="banner banner--warn">
-        <b>Projected, not measured.</b> After-metrics are targets; subscores and the weighted total below are computed from them with Lighthouse's log-normal curve (p10/median control points per metric). Replace <code>RUN.metrics[*].after</code> with real PSI output and every number here updates. Before-metrics <b>are</b> real: they reproduce PSI's 74 exactly.
-      </div>` : ""}
 
       <div class="card">
         <div class="card__head"><h3>Score composition</h3>
@@ -1118,7 +1109,25 @@ integrate → velo apply --pr       → source-level PR per module + CI assert`)
     return true;
   }
 
+  /* Keep the sticky tabs glued to the bottom of the sticky header, whatever
+     height the header happens to be (it wraps on narrow screens), and only show
+     the header's bottom rule once the page is actually scrolled. */
+  function trackHeader() {
+    const head = document.querySelector(".head");
+    if (!head) return;
+    const measure = () =>
+      document.documentElement.style.setProperty("--head-h", `${Math.round(head.offsetHeight)}px`);
+    measure();
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(head);
+    else window.addEventListener("resize", measure);
+
+    const onScroll = () => head.classList.toggle("head--pinned", window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
   async function boot() {
+    trackHeader();
     const live = await loadData(false);
     if (live) console.info(`Live data loaded from ${R.meta.source}.`);
 

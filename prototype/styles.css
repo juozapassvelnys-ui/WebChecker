@@ -57,10 +57,24 @@ code, pre, .num, .mono { font-family: var(--mono); font-variant-numeric: tabular
 button { font: inherit; color: inherit; }
 s { color: var(--c-muted); }
 
-.shell { max-width: 1060px; margin: 0 auto; padding: 22px 16px 60px; }
+.shell { max-width: 1060px; margin: 0 auto; padding: 0 16px 60px; }
 
-/* ── header ── */
-.head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+/* ── header ──
+   The header and the step tabs both pin to the top: on step 4 the report is
+   long, and the layer toggle and step nav are exactly what you reach for while
+   scrolling it. --head-h is measured in app.js so the tabs sit directly under
+   the header even when it wraps on a narrow screen. */
+.head {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+  margin: 0 -16px 18px; padding: 14px 16px 12px;
+  background: color-mix(in srgb, var(--c-bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+}
+.head--pinned { border-bottom-color: var(--c-border); }
+@supports not (backdrop-filter: blur(1px)) { .head { background: var(--c-bg); } }
 .brand { display: flex; align-items: center; gap: 8px; }
 .brand__mark { width: 19px; height: 19px; color: var(--c-brand); }
 .brand__name { font-weight: 700; font-size: 17px; letter-spacing: -.02em; }
@@ -119,7 +133,12 @@ s { color: var(--c-muted); }
 .btn--lg { padding: 11px 20px; font-size: 14.5px; }
 
 /* ── step tabs ── */
-.tabs { display: flex; border-bottom: 1px solid var(--c-border); margin-bottom: 22px; }
+.tabs {
+  position: sticky; top: var(--head-h, 56px); z-index: 30;
+  display: flex; border-bottom: 1px solid var(--c-border);
+  margin: 0 -16px 22px; padding: 0 16px;
+  background: var(--c-bg);
+}
 .tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
   padding: 10px 4px 12px; font-size: 13px; font-weight: 500; color: var(--c-muted);
   background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }

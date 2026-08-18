@@ -162,15 +162,31 @@ export function WeightRing({ weight }: { weight: Weight }) {
         </text>
       </svg>
 
-      <ul className="min-w-[240px] flex-1 space-y-2.5">
+      {/* The ring answers "what is this page made of"; the bars answer "how
+          much bigger is that than the rest", which a set of arcs around a
+          circle is genuinely bad at. They also fill the space the percentages
+          were floating in. Same colour, same order, same stagger as the arc
+          each row belongs to, so the two read as one picture rather than two. */}
+      <ul className="min-w-[240px] flex-1 space-y-3.5">
         {arcs.map((a) => (
-          <li key={a.id} className="flex items-center gap-3">
-            <i aria-hidden className="size-3 shrink-0 rounded-full" style={{ background: a.color }} />
-            <span className="flex-1 text-[15px]">{a.name}</span>
-            <span className="text-[14px] tabular-nums text-ink-soft">{kb(a.kbs)}</span>
-            <span className="w-12 text-right text-[14px] font-medium tabular-nums">
-              {Math.round(a.share * 100)}%
-            </span>
+          <li key={a.id}>
+            <div className="flex items-baseline gap-3">
+              <i aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: a.color }} />
+              <span className="flex-1 text-[15px]">{a.name}</span>
+              <span className="text-[13.5px] tabular-nums text-ink-soft">{kb(a.kbs)}</span>
+              <span className="w-11 text-right text-[14px] font-medium tabular-nums">
+                {Math.round(a.share * 100)}%
+              </span>
+            </div>
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink/10">
+              <i aria-hidden className="dia-grow block h-full rounded-full"
+                style={{
+                  width: `${a.share * 100}%`,
+                  minWidth: 3,
+                  background: a.color,
+                  animationDelay: `${a.delay + 120}ms`,
+                }} />
+            </div>
           </li>
         ))}
       </ul>

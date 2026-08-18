@@ -121,13 +121,23 @@
    --color-poor: #ff7d70;
 }
 
+/* The colour of the canvas itself, and the reason it is set on the root rather
+   than on body: a root background propagates to the canvas, which paints behind
+   everything — including the gradient field at -z-10 — so the swirl is
+   untouched. A background on body would not; it would sit on top of the field
+   and cover it, which is why this was left transparent to begin with.
+   Transparent, though, means the canvas is the browser's default white, and
+   every strip the fixed field does not cover shows it: the rubber band at the
+   end of an iOS scroll, the gap left when Safari's toolbar slides away, the
+   band under the home indicator. On a phone that reads as a white border along
+   the bottom of a dark page. */
 html {
+   background-color: var(--color-webchecker-abyss);
    -webkit-font-smoothing: antialiased;
    text-rendering: optimizeLegibility;
 }
 
-/* No background here: the report stage puts the gradient behind the page, and
-   an opaque body would sit on top of it. Each stage paints its own ground. */
+/* Still no background here — each stage paints its own ground over the field. */
 body {
    color: var(--color-ink);
    letter-spacing: 0.008em;

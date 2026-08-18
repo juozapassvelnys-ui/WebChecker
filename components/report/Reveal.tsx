@@ -31,25 +31,75 @@ export default function Reveal({
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (typeof IntersectionObserver === "undefined") return setState("in");
 
     // Already in the viewport (or within a screen of the top): let it play now
     // rather than hiding something the reader is looking at.
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return setState("in");
-
+    const near = () => el.getBoundingClientRect().top < window.innerHeight * 0.88;
+    if (near()) {
+      setState("in");
+      return;
+    }
     setState("armed");
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setState("in");
-        io.disconnect();
-      },
-      // A little past the bottom edge, so the animation starts as the block
-      // arrives rather than the instant its first pixel does.
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.15 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
+
+    /* Three ways in, because the cost of the observer not firing is not a
+       missing animation — it is a chart that never appears at all. An
+       IntersectionObserver is the right primitive and it does the work
+       normally; a passive scroll listener covers the cases where it does not
+       deliver (some embedded and headless engines never fire it); and a plain
+       timeout guarantees that a reader who has not scrolled at all still ends
+       up with a complete report rather than a blank card. Whichever arrives
+       first wins and tears the other two down.
+
+       The timeout is deliberately long. A reader who scrolls is caught by one
+       of the first two within a frame or two of arriving, so the only person
+       it serves is one who never scrolls at all — and for them the point is
+       that the report is complete, not that they saw it animate. */
+    let done = false;
+    const reveal = () => {
+      if (done) return;
+      done = true;
+      setState("in");
+      teardown();
+
+      /* Insurance on the CSS. Flipping animation-play-state from paused to
+         running is supposed to resume an animation that has not started yet,
+         and Chrome does; an engine that instead treats "paused before it ever
+         ran" as "never started" would leave the chart drawn at frame zero —
+         an empty ring, permanently. Restarting them explicitly costs one frame
+         and removes the question. */
+      requestAnimationFrame(() => {
+        const CSSAnim = (window as unknown as { CSSAnimation?: unknown }).CSSAnimation;
+        if (!el.getAnimations || !CSSAnim) return;
+        for (const a of el.getAnimations({ subtree: true })) {
+          if (!(a instanceof (CSSAnim as typeof Animation))) continue;
+          a.cancel();
+          a.play();
+        }
+      });
+    };
+
+    const onMove = () => { if (near()) reveal(); };
+    window.addEventListener("scroll", onMove, { passive: true });
+    window.addEventListener("resize", onMove);
+
+    const io = typeof IntersectionObserver === "undefined" ? null
+      : new IntersectionObserver(
+          (entries) => { if (entries.some((e) => e.isIntersecting)) reveal(); },
+          // A little past the bottom edge, so the animation starts as the block
+          // arrives rather than the instant its first pixel does.
+          { rootMargin: "0px 0px -12% 0px", threshold: 0.15 }
+        );
+    io?.observe(el);
+
+    const safety = window.setTimeout(reveal, 10000);
+
+    function teardown() {
+      window.removeEventListener("scroll", onMove);
+      window.removeEventListener("resize", onMove);
+      io?.disconnect();
+      clearTimeout(safety);
+    }
+    return teardown;
   }, []);
 
   return (

@@ -45,22 +45,22 @@ export type FieldTone = "hero" | "dim" | "report";
  * suggests and reads as haze. Holding the colour flat out to `core` before the
  * falloff starts is what gives each lobe a body you can watch change shape. */
 const BLOBS = [
-  { orbit: "orbit-a", blob: "blob-a", size: 42, dx: -12, dy:  -7, blur: 48, op: 0.85, color: "var(--color-velo-haze)",  core: "30%", stop: "72%" },
-  { orbit: "orbit-b", blob: "blob-b", size: 36, dx:  11, dy: -10, blur: 44, op: 0.9,  color: "var(--color-velo-pale)",  core: "26%", stop: "70%" },
-  { orbit: "orbit-c", blob: "blob-c", size: 46, dx:  -2, dy:  13, blur: 52, op: 0.7,  color: "var(--color-velo-abyss)", core: "28%", stop: "70%" },
+  { orbit: "orbit-a", blob: "blob-a", size: 42, dx: -12, dy:  -7, blur: 48, op: 0.85, color: "var(--color-webchecker-haze)",  core: "30%", stop: "72%" },
+  { orbit: "orbit-b", blob: "blob-b", size: 36, dx:  11, dy: -10, blur: 44, op: 0.9,  color: "var(--color-webchecker-pale)",  core: "26%", stop: "70%" },
+  { orbit: "orbit-c", blob: "blob-c", size: 46, dx:  -2, dy:  13, blur: 52, op: 0.7,  color: "var(--color-webchecker-abyss)", core: "28%", stop: "70%" },
 ];
 
 export default function GradientField({ tone = "hero" }: { tone?: FieldTone }) {
   const report = tone === "report";
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-velo-abyss">
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-webchecker-abyss">
       {/* base wash: dark the whole way. Every pale value in the frame is a blob,
           so every pale value in the frame moves. */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(122deg, var(--color-velo-abyss) 0%, var(--color-velo-deep) 46%, #17527c 100%)",
+            "linear-gradient(122deg, var(--color-webchecker-abyss) 0%, var(--color-webchecker-deep) 46%, #17527c 100%)",
         }}
       />
 
@@ -89,7 +89,7 @@ export default function GradientField({ tone = "hero" }: { tone?: FieldTone }) {
           cards supply their own darkening (see .on-field), so the field is
           free to stay bright between them. */}
       <div className={`absolute inset-0 ${
-        report ? "bg-velo-abyss/45" : tone === "dim" ? "bg-velo-abyss/50" : "bg-velo-abyss/18"
+        report ? "bg-webchecker-abyss/45" : tone === "dim" ? "bg-webchecker-abyss/50" : "bg-webchecker-abyss/18"
       }`} />
     </div>
   );

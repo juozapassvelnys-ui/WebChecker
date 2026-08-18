@@ -548,7 +548,7 @@ window.RUN = {
           "Webhook out to Slack / email / PagerDuty; same payload shape as the CI assert",
         ],
         code: `# scheduled re-measurement, no repo access needed
-npx velo watch https://kodata.pro/ \\
+npx webchecker watch https://kodata.pro/ \\
   --strategy mobile --runs 5 --every 7d \\
   --alert-below 85 --alert-lcp 2500 \\
   --notify slack://growth-team`,
@@ -577,18 +577,18 @@ npx velo watch https://kodata.pro/ \\
         body:
           "A zip of the complete run: the structured result object, every raw Lighthouse JSON from all 10 measurements, the unified diff, the screenshot pair with the pixel-diff mask, and a ready CI workflow.",
         points: [
-          "velo-result.json — the object this whole UI renders from",
+          "webchecker-result.json — the object this whole UI renders from",
           "lighthouse/*.json — all 10 raw runs (5 before, 5 after), unedited",
           "changes.patch — git-applicable, 5 files, +71 −44",
           "parity/{before,after,diff}.png — pixelmatch output at 412×915",
           "perf.yml — the CI gate, pre-filled with this page's budgets",
         ],
-        code: `npx velo export --run 8f3a91c --out ./velo-report.zip
+        code: `npx webchecker export --run 8f3a91c --out ./webchecker-report.zip
 # or pull just the patch and apply it locally
-npx velo export --run 8f3a91c --patch | git apply --3way`,
+npx webchecker export --run 8f3a91c --patch | git apply --3way`,
       },
       cta: "Download the bundle",
-      toast: "In the real engine this writes velo-report.zip. Use “Download result JSON” in step 4 to see the payload.",
+      toast: “In the real engine this writes webchecker-report.zip. Use “Download result JSON” in step 4 to see the payload.”,
     },
     {
       id: "integrate",
@@ -616,14 +616,14 @@ npx velo export --run 8f3a91c --patch | git apply --3way`,
           "Applies to source: build-time image pipeline, critical-CSS step, font config — not post-processed HTML",
           "Opens one PR per module so each fix can be reviewed and reverted independently",
           "Measures the Vercel/Netlify preview URL on every PR and comments the delta",
-          "`velo assert` fails the build on regression — budgets committed to the repo",
+          "`webchecker assert` fails the build on regression — budgets committed to the repo",
         ],
-        code: `npx velo init            # detects stack, writes velo.config.ts + budgets
-npx velo apply --plan 8f3a91c --pr    # one PR per module, source-level
+        code: `npx webchecker init            # detects stack, writes webchecker.config.ts + budgets
+npx webchecker apply --plan 8f3a91c --pr    # one PR per module, source-level
 
 # .github/workflows/perf.yml (written by init)
-- run: npx velo measure --url \${{ env.PREVIEW_URL }} --runs 5
-- run: npx velo assert --min-score 85 --max-lcp 2500 --max-cls 0.1`,
+- run: npx webchecker measure --url \${{ env.PREVIEW_URL }} --runs 5
+- run: npx webchecker assert --min-score 85 --max-lcp 2500 --max-cls 0.1`,
       },
       cta: "Get this set up",
       toast: "GitHub App install flow — stubbed in this prototype.",

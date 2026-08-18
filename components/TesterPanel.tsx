@@ -20,7 +20,7 @@ const OPTIONS: { id: DataSource; label: string; sub: string }[] = [
   { id: "sample", label: "Sample", sub: "Skip the API — instant, no quota, always the same" },
 ];
 
-const KEY = "velo.tester.source";
+const KEY = "webchecker.tester.source";
 
 export function useDataSource(): [DataSource, (s: DataSource) => void] {
   const [source, setSource] = useState<DataSource>("auto");
@@ -53,7 +53,7 @@ export default function TesterPanel({
   return (
     <div className="fixed bottom-4 left-4 z-50 print:hidden">
       {open ? (
-        <div className="w-72 rounded-2xl border border-white/15 bg-velo-abyss/92 p-4 text-white shadow-2xl backdrop-blur-md">
+        <div className="w-72 rounded-2xl border border-white/15 bg-webchecker-abyss/92 p-4 text-white shadow-2xl backdrop-blur-md">
           <div className="mb-3 flex items-center justify-between">
             <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/55">
               Tester · data source
@@ -93,9 +93,9 @@ export default function TesterPanel({
         </div>
       ) : (
         <button onClick={() => setOpen(true)}
-          className="flex items-center gap-2 rounded-full border border-white/20 bg-velo-abyss/85 px-3.5 py-2 text-[12px] text-white/80 shadow-lg backdrop-blur-md transition hover:border-white/50 hover:text-white">
+          className="flex items-center gap-2 rounded-full border border-white/20 bg-webchecker-abyss/85 px-3.5 py-2 text-[12px] text-white/80 shadow-lg backdrop-blur-md transition hover:border-white/50 hover:text-white">
           <i className={`size-2 rounded-full ${
-            source === "sample" ? "bg-average" : source === "live" ? "bg-good" : "bg-velo-sky"
+            source === "sample" ? "bg-average" : source === "live" ? "bg-good" : "bg-webchecker-sky"
           }`} />
           {active.label}
         </button>

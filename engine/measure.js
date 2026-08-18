@@ -71,7 +71,7 @@ const { buildSide, summarizeRun, sleep } = require("./core/extract");
    loop — but always report the final numbers from PSI. CLI-only: there is no
    Chrome in a serverless runtime, so the web app never takes this path. */
 function runLocalLighthouse({ url, strategy }) {
-  const tmp = path.join(os.tmpdir(), `velo-lh-${Date.now()}.json`);
+  const tmp = path.join(os.tmpdir(), `webchecker-lh-${Date.now()}.json`);
   execFileSync("npx", ["-y", "lighthouse@12", url,
     "--quiet", "--output=json", `--output-path=${tmp}`,
     `--form-factor=${strategy}`,

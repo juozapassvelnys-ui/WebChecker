@@ -11,7 +11,7 @@ const {
   METRICS, toRaw, fromRaw, bytesToMs, BYTE_ATTRIBUTION, subscore, totalScore,
 } = require("./scoring");
 const {
-  MODULES, AUDIT_MODULE, NOT_OURS, COPY, PLAIN_PROBLEM, fallbackCopy,
+  MODULES, AUDIT_MODULE, NOT_OURS, COPY, plainDiagnosis, fallbackCopy,
   secs, kbs, plainSecs, cap,
 } = require("./knowledge");
 
@@ -172,10 +172,14 @@ function analyze(m) {
       // developer's nuance and a business reader's confusion.
       plain: pointsAvailable[0].lost < 3
         ? `Your page is already quick on a phone — there is nothing badly wrong here.`
-        : `Most of what is slowing your page down comes back to one thing: ${PLAIN_PROBLEM[pointsAvailable[0].id]}.` +
-          (pointsAvailable[0].id === "lcp" && lcpKind !== "unknown"
-            ? ` What people are waiting for is ${lcpKind === "text" ? "your text, and it was being held back by design and lettering files that loaded first" : "your main picture, and it is a much bigger file than it needs to be"}.`
-            : ""),
+        : plainDiagnosis({
+            id: pointsAvailable[0].id,
+            value: beforeVals[pointsAvailable[0].id],
+            lcpKind,
+            // Worth the stronger wording only when it is literally true.
+            dominant: pointsAvailable[0].lost >
+              pointsAvailable.slice(1).reduce((t, p) => t + p.lost, 0),
+          }),
     },
 
     /* Two legitimately different "before" numbers, both reported rather than

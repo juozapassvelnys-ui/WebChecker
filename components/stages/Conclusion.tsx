@@ -54,13 +54,13 @@ export default function Conclusion({
             "Yours to keep and re-share — nothing expires and nothing is upsold later",
           ]
         : [
-            "velo-result.json — the object this entire report renders from",
+            "webchecker-result.json — the object this entire report renders from",
             `lighthouse/*.json — all ${side.score.runs.length} raw runs, unedited`,
             "plan.csv — module, audits, projected points, risk, confidence",
             "No account, no telemetry, no callback",
           ],
       cta: biz ? "Download the spreadsheet" : "Export the bundle",
-      ack: "In the built product this writes velo-report.zip. Stubbed in this demo.",
+      ack: "In the built product this writes webchecker-report.zip. Stubbed in this demo.",
     },
     watch: {
       label: biz ? "Re-run it on a schedule" : "Scheduled re-measurement",
@@ -152,7 +152,7 @@ export default function Conclusion({
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="text-[15px] font-semibold">{TRACKS[id].label}</span>
                   {id === "agent" && (
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-velo-abyss">
+                    <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-webchecker-abyss">
                       Full
                     </span>
                   )}
@@ -165,7 +165,7 @@ export default function Conclusion({
         </div>
 
         {/* ── detail ── */}
-        <div className="mt-6 rounded-2xl border border-white/20 bg-velo-abyss/35 p-6 backdrop-blur-sm sm:p-8">
+        <div className="mt-6 rounded-2xl border border-white/20 bg-webchecker-abyss/35 p-6 backdrop-blur-sm sm:p-8">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="tight text-2xl font-semibold">{t.label}</h2>
             <span className="rounded-full border border-white/25 px-3 py-1 text-[12px] text-white/70">
@@ -204,7 +204,7 @@ export default function Conclusion({
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <button onClick={() => setAck(t.ack)}
-              className="rounded-full bg-white px-7 py-3 text-[15px] font-medium text-velo-abyss transition hover:bg-white/90 active:scale-[0.98]">
+              className="rounded-full bg-white px-7 py-3 text-[15px] font-medium text-webchecker-abyss transition hover:bg-white/90 active:scale-[0.98]">
               {t.cta}
             </button>
             <span className="text-[13px] text-white/60">

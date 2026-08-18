@@ -98,7 +98,7 @@ export default function Onboarding({
           <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
             <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor" />
           </svg>
-          <span className="text-[15px] font-semibold tracking-tight">Velo</span>
+          <span className="text-[15px] font-semibold tracking-tight">WebChecker</span>
           <span className="text-[13px] text-white/55">speed agent</span>
         </div>
         {!atForm && (
@@ -150,7 +150,7 @@ export default function Onboarding({
                 type="button"
                 onClick={() => { setAuto(false); next(); }}
                 className="group inline-flex items-center gap-2.5 rounded-full bg-white px-8 py-3
-                           text-[15px] font-medium text-velo-abyss transition
+                           text-[15px] font-medium text-webchecker-abyss transition
                            hover:bg-white/90 active:scale-[0.98]"
               >
                 {i === SLIDES.length - 1 ? "Set up the run" : "Next"}

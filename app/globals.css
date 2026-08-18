@@ -6,12 +6,12 @@
 
 @theme {
    /* ── brand: deep steel blue swimming up to a pale, almost-white haze ── */
-   --color-velo-abyss: #071a2b;
-   --color-velo-deep: #12395c;
-   --color-velo-mid: #2f6f9e;
-   --color-velo-sky: #7ba7c7;
-   --color-velo-haze: #c7d6e0;
-   --color-velo-pale: #e8eef2;
+   --color-webchecker-abyss: #071a2b;
+   --color-webchecker-deep: #12395c;
+   --color-webchecker-mid: #2f6f9e;
+   --color-webchecker-sky: #7ba7c7;
+   --color-webchecker-haze: #c7d6e0;
+   --color-webchecker-pale: #e8eef2;
 
    /* ── report surface tokens (light) ──
      Neutrals are tinted toward the brand blue rather than being pure grey, so
@@ -114,7 +114,7 @@
      onboarding already uses, so the two stages agree. */
    --color-accent: #ffffff;
    --color-accent-soft: rgb(29 91 138 / 0.55);
-   --color-on-accent: #071a2b;
+   --color-on-accent: #071a2b; /* webchecker-abyss */
 
    --color-good: #4ee0a0;
    --color-average: #f5bb52;

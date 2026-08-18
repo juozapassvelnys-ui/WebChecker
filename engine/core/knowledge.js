@@ -122,14 +122,46 @@ const kbs = (kb) => (kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.round
 const plainSecs = (ms) => (ms >= 400 ? `about ${(ms / 1000).toFixed(1)} seconds` : "under half a second");
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-// What each metric means to the person who owns the site, not to Lighthouse.
-const PLAIN_PROBLEM = {
-  lcp: "how long someone waits before your main content appears",
-  fcp: "how long someone stares at a blank screen",
-  tbt: "how long the page ignores taps because it is busy",
-  cls: "how much the page jumps around while it is loading",
-  si: "how long the page takes to finish filling in",
-};
+/* The owner's reading of "which metric is the binding constraint".
+ *
+ * The first version of this named the metric in plain words: "most of what is
+ * slowing your page down comes back to one thing: how long someone waits before
+ * your main content appears". Read back, that is a tautology — it says slowness
+ * is waiting, and the owner already knew the page was slow before they typed
+ * the URL in. A diagnosis has to hand over something they did not have.
+ *
+ * So the first sentence is the measured number and what the wait is FOR (the
+ * report splits on it and sets it as the headline), the second is why it is
+ * happening, and only the last one ranks it. `value` arrives in display units:
+ * seconds for LCP/FCP/SI, milliseconds for TBT, unitless for CLS.
+ */
+function plainDiagnosis({ id, value, lcpKind, dominant }) {
+  const lcpThing = lcpKind === "text" ? "your words appear"
+    : lcpKind === "image" ? "your main picture appears"
+    : "your main content appears";
+
+  const observed = {
+    lcp: `A visitor on a phone waits ${value.toFixed(1)} seconds before ${lcpThing}.`,
+    fcp: `A visitor on a phone looks at an empty screen for ${value.toFixed(1)} seconds before anything at all appears.`,
+    tbt: `Your page shows up, and then ignores taps for ${plainSecs(value)} while it finishes running code.`,
+    cls: `Your page rearranges itself under the reader's finger while it loads, so a tap can land on the wrong thing.`,
+    si: `Your page takes ${value.toFixed(1)} seconds to finish filling in, so it looks half-built for most of that time.`,
+  }[id];
+
+  // Only claimed where the measurement supports it: a text LCP behind a render
+  // block genuinely was ready before it was shown.
+  const cause = id === "lcp" && lcpKind === "text"
+    ? " Your text was ready the whole time — it was held back by design and lettering files that loaded first."
+    : id === "lcp" && lcpKind === "image"
+    ? " What they are waiting for is one picture, and it is a far bigger file than it needs to be."
+    : "";
+
+  const rank = dominant
+    ? " That one thing costs you more points than everything else we found put together."
+    : " It is the single biggest thing costing you points.";
+
+  return observed + cause + rank;
+}
 
 // Templates keyed by module, filled from the measured savings. Site-agnostic by
 // construction: the numbers come from this page's audit, the framing is generic.
@@ -193,6 +225,6 @@ const fallbackCopy = (a) => ({
 });
 
 module.exports = {
-  MODULES, AUDIT_MODULE, NOT_OURS, COPY, PLAIN_PROBLEM, fallbackCopy,
+  MODULES, AUDIT_MODULE, NOT_OURS, COPY, plainDiagnosis, fallbackCopy,
   secs, kbs, plainSecs, cap,
 };

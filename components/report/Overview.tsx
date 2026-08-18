@@ -16,7 +16,7 @@ import { band, fmt, kb, rating, RATING_TEXT } from "@/lib/format";
 
 const BRAND_CARD = {
   background:
-    "linear-gradient(140deg, var(--color-velo-abyss) 0%, var(--color-velo-deep) 45%, var(--color-velo-mid) 100%)",
+    "linear-gradient(140deg, var(--color-webchecker-abyss) 0%, var(--color-webchecker-deep) 45%, var(--color-webchecker-mid) 100%)",
 };
 
 const RATING_FILL = { good: "var(--color-good)", average: "var(--color-average)", poor: "var(--color-poor)" } as const;

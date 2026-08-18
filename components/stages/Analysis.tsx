@@ -40,7 +40,7 @@ export default function Analysis({
   return (
     <main className="on-field min-h-dvh text-ink">
       {/* ── sticky chrome ── */}
-      <header className="sticky top-0 z-30 border-b border-line bg-velo-abyss/40 backdrop-blur-lg">
+      <header className="sticky top-0 z-30 border-b border-line bg-webchecker-abyss/40 backdrop-blur-lg">
         <div className="mx-auto flex w-full max-w-[1700px] flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
           <div className="flex min-w-0 items-center gap-2.5">
             <svg viewBox="0 0 24 24" className="size-4 shrink-0" aria-hidden>
@@ -50,7 +50,7 @@ export default function Analysis({
             <ProvenanceTag provenance={provenance} />
           </div>
           <div className="flex items-center gap-2">
-            <div role="tablist" aria-label="Report layer" className="flex rounded-full border border-line bg-velo-abyss/45 p-0.5">
+            <div role="tablist" aria-label="Report layer" className="flex rounded-full border border-line bg-webchecker-abyss/45 p-0.5">
               {(["business", "dev"] as Audience[]).map((a) => (
                 <button key={a} role="tab" aria-selected={audience === a} onClick={() => onAudience(a)}
                   className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
@@ -148,7 +148,7 @@ function Verdict({ result, biz }: { result: RunResult; biz: boolean }) {
           <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-ink-faint">
             {biz ? "Where you are" : `Baseline · median of ${side.score.runs.length} runs`}
           </p>
-          <h1 className="tighter mt-3 max-w-[19ch] text-pretty text-[30px] font-semibold leading-[1.08] sm:max-w-[22ch] sm:text-[42px]">
+          <h1 className="tighter mt-3 max-w-[20ch] text-pretty text-[29px] font-semibold leading-[1.1] sm:max-w-[34ch] sm:text-[38px]">
             {claim}
           </h1>
           {detail && (
@@ -157,9 +157,14 @@ function Verdict({ result, biz }: { result: RunResult; biz: boolean }) {
           <div className="mt-6 flex flex-wrap gap-2.5">
             <Badge tone={band(before)}>{before} / 100 today</Badge>
             <Badge tone={band(after)}>{after} / 100 projected</Badge>
-            <Badge tone="soft">
-              {biz ? `${secs(lcp.before.value)} before your content shows` : `LCP ${fmt(lcp, lcp.before.value)} · ${side.device}`}
-            </Badge>
+            {/* In the business layer the headline already states this wait when
+                LCP is the binding constraint — printing it again two lines later
+                reads as a stutter, not as emphasis. */}
+            {(!biz || plan.diagnosis.binding.id !== "lcp") && (
+              <Badge tone="soft">
+                {biz ? `${secs(lcp.before.value)} before your content shows` : `LCP ${fmt(lcp, lcp.before.value)} · ${side.device}`}
+              </Badge>
+            )}
           </div>
           {biz && (
             <p className="mt-5 max-w-xl text-[14px] leading-relaxed text-ink-soft">

@@ -1,5 +1,5 @@
 /* ============================================================================
- * Velo — AI Website Speed Agent · UI prototype
+ * WebChecker — AI Website Speed Agent · UI prototype
  *
  * Four steps (Before → Analysis → Fixes → After) × two layers (Business /
  * Developer), all rendered from the single window.RUN result object.
@@ -641,8 +641,8 @@
       <div class="card">
         <div class="card__head"><h3>Keep it from regressing</h3><span class="chip">CI gate</span></div>
         <pre class="diff">${esc(`# .github/workflows/perf.yml
-- run: npx velo measure --url \${{ env.PREVIEW_URL }} --strategy mobile --runs 5
-- run: npx velo assert --min-score 85 --max-lcp 2500 --max-cls 0.1`)}</pre>
+- run: npx webchecker measure --url \${{ env.PREVIEW_URL }} --strategy mobile --runs 5
+- run: npx webchecker assert --min-score 85 --max-lcp 2500 --max-cls 0.1`)}</pre>
       </div>`;
   }
 
@@ -714,8 +714,8 @@
 }
 
 carry     → POST /api/runs        → immutable report id + cron watch
-download  → velo export           → zip (json + 10 raw LH runs + patch + png)
-integrate → velo apply --pr       → source-level PR per module + CI assert`)}</pre>
+download  → webchecker export           → zip (json + 10 raw LH runs + patch + png)
+integrate → webchecker apply --pr       → source-level PR per module + CI assert`)}</pre>
           <div class="note">One object, three destinations. The two layers you have been toggling are also just renderers of it — which is why the business owner and the developer never see contradicting numbers.</div>
         </div>`}`;
   }
@@ -899,10 +899,10 @@ integrate → velo apply --pr       → source-level PR per module + CI assert`)
   ];
 
   const state = {
-    step: Math.min(+(localStorage.getItem("velo.step") ?? 3), STEPS.length - 1),
-    layer: localStorage.getItem("velo.layer") || "business",
-    theme: localStorage.getItem("velo.theme") || "",
-    choice: localStorage.getItem("velo.choice") || "integrate",
+    step: Math.min(+(localStorage.getItem("webchecker.step") ?? 3), STEPS.length - 1),
+    layer: localStorage.getItem("webchecker.layer") || "business",
+    theme: localStorage.getItem("webchecker.theme") || "",
+    choice: localStorage.getItem("webchecker.choice") || "integrate",
   };
 
   function renderTabs() {
@@ -937,10 +937,10 @@ integrate → velo apply --pr       → source-level PR per module + CI assert`)
       : "No measurements.json found. Run: npm run measure";
     $("#foot-meta").textContent =
       `${R.meta.url} · ${R.meta.strategy} · Lighthouse ${R.meta.lighthouse} · one result object, five steps, two layers`;
-    localStorage.setItem("velo.step", state.step);
-    localStorage.setItem("velo.layer", state.layer);
-    localStorage.setItem("velo.theme", state.theme);
-    localStorage.setItem("velo.choice", state.choice);
+    localStorage.setItem("webchecker.step", state.step);
+    localStorage.setItem("webchecker.layer", state.layer);
+    localStorage.setItem("webchecker.theme", state.theme);
+    localStorage.setItem("webchecker.choice", state.choice);
   }
 
   let toastTimer;
@@ -976,8 +976,8 @@ integrate → velo apply --pr       → source-level PR per module + CI assert`)
       const blob = new Blob([JSON.stringify(R, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "velo-result.json"; a.click(); URL.revokeObjectURL(a.href);
-      toast("velo-result.json downloaded — this is the engine's full output.");
+      a.download = "webchecker-result.json"; a.click(); URL.revokeObjectURL(a.href);
+      toast("webchecker-result.json downloaded — this is the engine's full output.");
       return;
     }
     const t = e.target.closest("[data-toast]");

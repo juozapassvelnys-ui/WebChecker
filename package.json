@@ -1,13 +1,31 @@
 {
   "name": "velo-speed-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "AI website speed agent — measure, diagnose, optimize, redeploy, prove it.",
+  "description": "AI website speed agent — measure, diagnose, optimize, prove it.",
   "scripts": {
-    "serve": "node engine/serve.js",
-    "measure": "node engine/measure.js https://kodata.pro/ --runs 5 --label before",
-    "measure:local": "node engine/measure.js https://kodata.pro/ --runs 5 --label before --local",
-    "measure:after": "node engine/measure.js $VELO_MIRROR_URL --runs 5 --label after"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "serve:legacy": "node engine/serve.js",
+    "measure": "node engine/measure.js",
+    "analyze": "node engine/analyze.js"
   },
-  "engines": { "node": ">=18" }
+  "dependencies": {
+    "next": "^16.3.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.13",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }

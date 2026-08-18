@@ -1,0 +1,567 @@
+@import "tailwindcss";
+
+/* Dark mode is class-driven: the report stage can be toggled, while the
+   gradient stages carry their own permanent dark treatment. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+   /* ── brand: deep steel blue swimming up to a pale, almost-white haze ── */
+   --color-velo-abyss: #071a2b;
+   --color-velo-deep: #12395c;
+   --color-velo-mid: #2f6f9e;
+   --color-velo-sky: #7ba7c7;
+   --color-velo-haze: #c7d6e0;
+   --color-velo-pale: #e8eef2;
+
+   /* ── report surface tokens (light) ──
+     Neutrals are tinted toward the brand blue rather than being pure grey, so
+     the report reads as the same product as the gradient stages without
+     putting a moving gradient behind dense tables. */
+   --color-ink: #0b1a28;
+   --color-ink-soft: #44576b;
+   --color-ink-faint: #7e93a6;
+   --color-surface: #ffffff;
+   --color-canvas: #f2f6f9;
+   --color-line: #dbe5ec;
+
+   /* Primary action / structural accent. Near-black buttons read as a generic
+     dashboard; this is the same blue as the onboarding field. */
+   --color-accent: #1d5b8a;
+   --color-accent-soft: #e6eff6;
+   /* What goes on top of --color-accent. A token rather than a hardcoded
+     text-white, because on the gradient the accent inverts to white and the
+     label has to invert with it. */
+   --color-on-accent: #ffffff;
+
+   /* ── Lighthouse rating scale ── */
+   --color-good: #0b8a4b;
+   --color-average: #b26a00;
+   --color-poor: #c02b1d;
+
+   /* ── resource palette, for the page-weight chart ──
+     Rating colours mean "good/average/poor" everywhere else in the report, so
+     the weight breakdown needs a palette that carries no verdict — these are
+     categorical, not scalar. Hues sit around the brand blue rather than being
+     an arbitrary rainbow. */
+   --color-res-js: #5b57c9;
+   --color-res-img: #2f8fd6;
+   --color-res-css: #159c9c;
+   --color-res-font: #cf7a1c;
+   --color-res-html: #8aa0b3;
+
+   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+   /* Onboarding's oversized type. clamp() so one scale covers phone → desktop. */
+   --text-mega: clamp(2.5rem, 6.4vw, 6.25rem);
+   --text-major: clamp(1.9rem, 5.5vw, 4rem);
+
+   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark report surface. Redefined as tokens so every component follows. */
+.dark {
+   --color-ink: #e7eef4;
+   --color-ink-soft: #9db0c1;
+   --color-ink-faint: #66798a;
+   --color-surface: #101a24;
+   --color-canvas: #08121b;
+   --color-line: #1e2e3c;
+   --color-accent: #7ab5dd;
+   --color-accent-soft: #14293a;
+   --color-on-accent: #06131e;
+   --color-good: #3ddc91;
+   --color-average: #f0b23c;
+   --color-poor: #ff6b5e;
+   --color-res-js: #8f8bf0;
+   --color-res-img: #5fb5ef;
+   --color-res-css: #3fc7c7;
+   --color-res-font: #efa54a;
+   --color-res-html: #7d93a6;
+}
+
+/* ── the report, standing on the gradient itself ──────────────────────────
+   Not a wash behind a light report: the same field the onboarding runs on,
+   with the report's surfaces re-tokenised as glass over it. Everything in
+   components/report reads --color-surface / --color-line / --color-ink, so
+   the whole stage inverts from this one block and no component needs a
+   second set of classes.
+
+   Surfaces are translucent and DARK rather than white glass. Two reasons.
+   Contrast: a white veil lets the field's own lightness through, so white text
+   on a card would swing in legibility as a pale blob drifts under it, whereas
+   a dark veil pulls every backdrop toward the same floor and white stays at
+   10:1 or better wherever the swirl happens to be. Cost: backdrop-filter
+   re-rasterises its backdrop every frame, and a stack of full-width blurred
+   regions over a moving gradient is precisely what made this page stutter
+   before — while buying nothing, because the blobs are already 34–40px
+   blurred and there is no detail left to remove. So the cards darken instead
+   of blurring, and backdrop-blur is kept for the sticky header alone, where it
+   really does sit over scrolling content.
+
+   Rating colours switch to the bright variants; the dark ones disappear
+   against deep blue. */
+.on-field {
+   --color-ink: #ffffff;
+   --color-ink-soft: rgb(255 255 255 / 0.78);
+   --color-ink-faint: rgb(255 255 255 / 0.62);
+   --color-surface: rgb(7 26 43 / 0.52);
+   --color-canvas: transparent;
+   --color-line: rgb(255 255 255 / 0.15);
+
+   /* Inverted: on the field the primary action is the white pill the
+     onboarding already uses, so the two stages agree. */
+   --color-accent: #ffffff;
+   --color-accent-soft: rgb(29 91 138 / 0.55);
+   --color-on-accent: #071a2b;
+
+   --color-good: #4ee0a0;
+   --color-average: #f5bb52;
+   --color-poor: #ff7d70;
+}
+
+html {
+   -webkit-font-smoothing: antialiased;
+   text-rendering: optimizeLegibility;
+}
+
+/* No background here: the report stage puts the gradient behind the page, and
+   an opaque body would sit on top of it. Each stage paints its own ground. */
+body {
+   color: var(--color-ink);
+   letter-spacing: 0.008em;
+}
+
+/* Inter Tight is a display face and its default tracking is loose at size, so
+   headings still get pulled in — but only a little. The earlier -0.035/-0.05em
+   closed the counters up and read as cramped rather than tight. */
+.tight {
+   letter-spacing: -0.016em;
+}
+
+.tighter {
+   letter-spacing: -0.026em;
+}
+
+/* ══ THE SWIRL ═══════════════════════════════════════════════════════════
+   Two knobs. Everything below them is the engine and does not need touching.
+
+     --swirl-speed    useful range 0.25 – 4.   2 = twice as fast, 0.5 = half.
+     --swirl-spread   useful range 0.4  – 1.8.  How far apart the lobes sit.
+
+   Speed is how fast everything moves. Spread is how far the three lobes orbit
+   from their shared centre — turn it down and they overlap into one churning
+   mass, turn it up and they separate into three distinct clouds.
+
+   Spread is clamped. Past its ceiling the lobes orbit out of frame, and a
+   field whose moving parts have left the screen reads as STILLER, not
+   livelier, because all that is left is the base wash and the base wash does
+   not move. If it looks static, try spread DOWN before up.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root {
+   --swirl-speed: 1.5;
+   --swirl-spread: 1;
+
+   /* clamped internals — set the two above, not these */
+   --_s: clamp(0.25, var(--swirl-speed), 4);
+   --_t: clamp(0.4, var(--swirl-spread), 1.8);
+}
+
+/* ── engine ───────────────────────────────────────────────────────────────
+   Three nested elements, each animating one thing, because the look depends on
+   them being separable:
+
+   CLUSTER  drifts the whole group slowly across the viewport. This is what
+            holds the lobes together — they share one centre and one wander, so
+            they read as a single mass with weather inside it rather than three
+            objects with unrelated errands. Independent orbits scattered.
+
+   ORBIT    rotates about that shared centre. Each lobe sits a short distance
+            off it, so rotation churns them past one another while they stay
+            overlapping. Radius is small on purpose: the motion should look
+            like circulation within the mass, not like laps around the screen.
+
+   BLOB     pure scale, swelling and shrinking on its own period. With the
+            positions held close, size becomes the loudest variable — the mass
+            keeps changing shape without any part of it leaving.
+
+   The three periods are deliberately not simple multiples: shared factors line
+   the lobes up on a cycle and the field visibly repeats.
+
+   Blur is the expensive part and its cost scales with the RASTERIZED size of
+   the layer, not the on-screen size — `filter` runs before `transform`, so a
+   blob blurred once and then scaled costs the same however large it gets.
+   Transforms only, never background-position, which repaints. A speed agent
+   that dropped frames on its own hero would undercut the pitch. */
+@keyframes orbit {
+   from {
+      transform: rotate(0deg);
+   }
+
+   to {
+      transform: rotate(360deg);
+   }
+}
+
+@keyframes orbit-rev {
+   from {
+      transform: rotate(0deg);
+   }
+
+   to {
+      transform: rotate(-360deg);
+   }
+}
+
+@keyframes breathe-a {
+
+   0%,
+   100% {
+      transform: scale(0.82);
+   }
+
+   50% {
+      transform: scale(1.30);
+   }
+}
+
+@keyframes breathe-b {
+
+   0%,
+   100% {
+      transform: scale(4);
+   }
+
+   50% {
+      transform: scale(0.84);
+   }
+}
+
+@keyframes breathe-c {
+
+   0%,
+   100% {
+      transform: scale(2);
+   }
+
+   50% {
+      transform: scale(1.36);
+   }
+}
+
+@keyframes cluster {
+
+   0%,
+   100% {
+      transform: translate3d(-6%, -4%, 0);
+   }
+
+   34% {
+      transform: translate3d(5%, 6%, 0);
+   }
+
+   67% {
+      transform: translate3d(7%, -6%, 0);
+   }
+}
+
+.cluster {
+   position: absolute;
+   inset: 0;
+   animation: cluster calc(53s / var(--_s)) ease-in-out infinite;
+}
+
+.orbit {
+   position: absolute;
+   inset: 0;
+   animation-timing-function: linear;
+   /* a rotation that eases looks like a fault */
+   animation-iteration-count: infinite;
+}
+
+/* Base durations are the tuned ratios. Keep them coprime-ish: simple multiples
+   line the three blobs up periodically and the field visibly resets. */
+.orbit-a {
+   animation-name: orbit;
+   animation-duration: calc(21s / var(--_s));
+}
+
+.orbit-b {
+   animation-name: orbit-rev;
+   animation-duration: calc(29s / var(--_s));
+}
+
+.orbit-c {
+   animation-name: orbit;
+   animation-duration: calc(17s / var(--_s));
+   animation-delay: calc(-6s / var(--_s));
+}
+
+.blob {
+   animation-timing-function: ease-in-out;
+   animation-iteration-count: infinite;
+   /* No will-change: permanently promoting full-viewport layers is megabytes of
+     texture and was itself a cause of the stutter. A running transform
+     animation already gets the element composited. */
+   backface-visibility: hidden;
+}
+
+.blob-a {
+   animation-name: breathe-a;
+   animation-duration: calc(17s / var(--_s));
+}
+
+.blob-b {
+   animation-name: breathe-b;
+   animation-duration: calc(23s / var(--_s));
+}
+
+.blob-c {
+   animation-name: breathe-c;
+   animation-duration: calc(13s / var(--_s));
+}
+
+/* ── entrance motion ── */
+@keyframes rise {
+   from {
+      opacity: 0;
+      transform: translate3d(0, 1.4em, 0);
+   }
+
+   to {
+      opacity: 1;
+      transform: none;
+   }
+}
+
+@keyframes fade {
+   from {
+      opacity: 0;
+   }
+
+   to {
+      opacity: 1;
+   }
+}
+
+.rise {
+   animation: rise .95s var(--ease-out-expo) both;
+}
+
+.fade {
+   animation: fade 1.1s ease both;
+}
+
+/* ══ ONBOARDING DIAGRAMS ══════════════════════════════════════════════════
+   Each pitch slide makes a claim; the panel beside it shows that claim
+   happening. The choreography is CSS-only and keyed off the slide element, so
+   changing slide remounts the panel and the sequence replays from the start —
+   there is no timer to keep in sync with the carousel.
+
+   Everything below is fill-mode `both` and hides its element only from inside
+   a keyframe, never from a base rule. That is what makes the reduced-motion
+   block below a one-liner: kill the animation and every part is simply
+   already in its finished state, rather than invisible forever.
+
+   Paths draw with pathLength="1", so the dash maths is the same for a 40px
+   elbow and a 300px curve and nothing has to be measured in JS. */
+@keyframes dia-grow {
+   from {
+      transform: scaleX(0);
+   }
+
+   to {
+      transform: scaleX(1);
+   }
+}
+
+@keyframes dia-drop {
+   from {
+      opacity: 0;
+      transform: translateY(-34px);
+   }
+
+   to {
+      opacity: 1;
+      transform: none;
+   }
+}
+
+@keyframes dia-pop {
+   from {
+      opacity: 0;
+      transform: scale(0.86);
+   }
+
+   to {
+      opacity: 1;
+      transform: none;
+   }
+}
+
+@keyframes dia-rise {
+   from {
+      opacity: 0;
+      transform: translateY(12px);
+   }
+
+   to {
+      opacity: 1;
+      transform: none;
+   }
+}
+
+@keyframes dia-in {
+   from {
+      opacity: 0;
+   }
+
+   to {
+      opacity: 1;
+   }
+}
+
+@keyframes dia-draw {
+   from {
+      stroke-dashoffset: 1;
+   }
+
+   to {
+      stroke-dashoffset: 0;
+   }
+}
+
+/* the one looping part: a short dash travelling the length of a connector, so
+   the two report languages keep reading as one source feeding both */
+@keyframes dia-flow {
+   from {
+      stroke-dashoffset: 0.4;
+   }
+
+   to {
+      stroke-dashoffset: 0;
+   }
+}
+
+@keyframes dia-sweep {
+   from {
+      stroke-dashoffset: var(--dia-arc);
+   }
+
+   to {
+      stroke-dashoffset: 0;
+   }
+}
+
+@keyframes dia-pulse {
+
+   0%,
+   100% {
+      opacity: 0.55;
+   }
+
+   50% {
+      opacity: 1;
+   }
+}
+
+/* transform-box: fill-box makes a percentage/edge transform-origin resolve
+   against the shape itself rather than the whole SVG viewport — without it a
+   bar grows from the canvas edge instead of from its own left end. */
+.dia-grow {
+   transform-box: fill-box;
+   transform-origin: left center;
+   animation: dia-grow .8s var(--ease-out-expo) both;
+}
+
+.dia-drop {
+   transform-box: fill-box;
+   animation: dia-drop .7s var(--ease-out-expo) both;
+}
+
+.dia-pop {
+   transform-box: fill-box;
+   transform-origin: center;
+   animation: dia-pop .6s var(--ease-out-expo) both;
+}
+
+.dia-rise {
+   transform-box: fill-box;
+   animation: dia-rise .7s var(--ease-out-expo) both;
+}
+
+.dia-in {
+   animation: dia-in .8s ease both;
+}
+
+.dia-draw {
+   stroke-dasharray: 1;
+   animation: dia-draw 1s var(--ease-out-expo) both;
+}
+
+.dia-flow {
+   stroke-dasharray: 0.035 0.165;
+   animation: dia-flow 2.8s linear infinite;
+}
+
+/* A partial ring. dia-draw is no use here — it hardcodes a full-length dash —
+   so the arc's own length comes in as --dia-arc and the sweep runs to it
+   rather than to a whole turn. With pathLength="1" that value is just the
+   fraction, so 0.62 is 62% and the maths stays out of the component. */
+.dia-sweep {
+   stroke-dasharray: var(--dia-arc) 1;
+   stroke-dashoffset: var(--dia-arc);
+   animation: dia-sweep 1.1s var(--ease-out-expo) both;
+}
+
+.dia-pulse {
+   animation: dia-pulse 3.4s ease-in-out infinite;
+}
+
+/* Respect the OS setting. Everything still renders — it just stops moving. */
+@media (prefers-reduced-motion: reduce) {
+
+   .blob,
+   .orbit,
+   .cluster {
+      animation: none !important;
+   }
+
+   .rise,
+   .fade {
+      animation-duration: .01ms !important;
+   }
+
+   .dia-grow,
+   .dia-drop,
+   .dia-pop,
+   .dia-rise,
+   .dia-in,
+   .dia-draw,
+   .dia-flow,
+   .dia-sweep,
+   .dia-pulse {
+      animation: none !important;
+   }
+
+   /* the only one that is not already in its finished state without its
+      animation: a dashed path with a full offset is a path you cannot see */
+   .dia-draw,
+   .dia-sweep {
+      stroke-dashoffset: 0 !important;
+   }
+
+   *,
+   *::before,
+   *::after {
+      transition-duration: .01ms !important;
+   }
+}
+
+/* Dense report tables scroll inside their own box; the page never scrolls
+   sideways. */
+.scroll-x {
+   overflow-x: auto;
+   -webkit-overflow-scrolling: touch;
+}

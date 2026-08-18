@@ -1,16 +1,10 @@
-# secrets — the PSI API key lives here, never commit it
-.env
-.env.local
-.env.*.local
-
 node_modules/
-npm-debug.log*
-*.log
-
+.next/
+out/
+.env
+.env*.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts
 .DS_Store
-.vscode/
-.idea/
-
-# scratch Lighthouse output
-*.report.json
-*.report.html
+.env*

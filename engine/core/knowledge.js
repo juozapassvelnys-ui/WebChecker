@@ -112,6 +112,210 @@ const NOT_OURS = {
   "viewport": "Markup change with visual consequences — owner decision.",
 };
 
+/* ═════════════════ implementation, for the developer layer ═════════════════
+ *
+ * What the business layer gets as a promise ("send phone-sized photos to
+ * phones"), the developer layer gets as the diff. These are patterns, not a
+ * patch: the run measures a page, it does not read the repository, so a snippet
+ * that pretended to know the build system would be a guess wearing a monospace
+ * font. Paths are obvious placeholders for that reason.
+ *
+ * `host` exists because a third of this list is not application code at all —
+ * compression, cache lifetimes and image transforms are decided by whatever is
+ * serving the page. Lighthouse does not report the host and neither do we, so
+ * the platform is picked in the UI rather than detected and asserted.
+ */
+const HOSTS = [
+  { id: "vercel", label: "Vercel", file: "vercel.json" },
+  { id: "netlify", label: "Netlify", file: "netlify.toml" },
+  { id: "cloudflare", label: "Cloudflare", file: "public/_headers" },
+  { id: "nginx", label: "nginx", file: "nginx.conf" },
+];
+
+const IMPLEMENTATION = {
+  "critical-css": {
+    steps: [
+      { title: "Inline the first screen, defer the rest", lang: "html", code:
+`<head>
+  <!-- what the first viewport needs, extracted from the rendered page -->
+  <style>/* critical rules, ~8-14 KB */</style>
+
+  <!-- the full sheet stops blocking the render -->
+  <link rel="preload" href="/css/site.css" as="style"
+        onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/site.css"></noscript>
+</head>` },
+    ],
+    verify: "Inline more than the first viewport needs and the HTML becomes the blocker instead of the stylesheet — the document grows by whatever you pasted into it, uncached, on every page load. Extract against the rendered page at the width you actually care about, not against the source.",
+    check: "In the waterfall the full sheet should leave the critical path: nothing between the HTML arriving and first paint. FCP and LCP should move together — if only FCP improves, the text was never what was waiting.",
+  },
+
+  fonts: {
+    steps: [
+      { title: "Never hide text behind a download", lang: "css", code:
+`@font-face {
+  font-family: "Site";
+  src: url("/fonts/site.woff2") format("woff2");
+  font-display: swap;   /* paint in the fallback now, swap when it lands */
+  size-adjust: 97%;     /* matched to the fallback so the swap does not shift */
+  ascent-override: 90%;
+}` },
+      { title: "Preload only the face the first screen uses", lang: "html", code:
+`<link rel="preload" href="/fonts/site.woff2" as="font"
+      type="font/woff2" crossorigin>` },
+    ],
+    verify: "font-display is declared per @font-face, so one face without it still blocks text for up to three seconds — and it is almost always the italic or the bold nobody remembers declaring. size-adjust and ascent-override are what stop the swap itself becoming a layout shift.",
+    check: "Throttle to slow 4G and reload: the words should be readable in the fallback before the woff2 finishes. Watch CLS across the swap — if the line count changes when the real font lands, you have traded one metric for another.",
+  },
+
+  "head-hints": {
+    steps: [
+      { title: "Flatten the chain the run measured", lang: "html", code:
+`<!-- open the socket while the HTML is still parsing -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.example.com">
+
+<!-- the LCP resource, discovered from markup instead of from CSS -->
+<link rel="preload" href="/img/hero.avif" as="image" fetchpriority="high">` },
+    ],
+    verify: "A hint is a promise you make to the browser at the cost of a connection. preconnect to an origin the page never uses holds a socket for nothing, and preloading a resource the parser would have found anyway only reorders the queue.",
+    check: "critical-request-chains should get shorter, not merely different. Chrome logs 'preloaded but not used within a few seconds' — treat that line as a failed hint rather than a warning.",
+  },
+
+  images: {
+    steps: [
+      { title: "Displayed size, modern format, explicit box", lang: "html", code:
+`<picture>
+  <source type="image/avif" sizes="100vw"
+          srcset="/img/hero-480.avif 480w, /img/hero-960.avif 960w">
+  <source type="image/webp" sizes="100vw"
+          srcset="/img/hero-480.webp 480w, /img/hero-960.webp 960w">
+  <img src="/img/hero-960.jpg" width="960" height="540" alt=""
+       fetchpriority="high" decoding="async">
+</picture>
+
+<!-- below the fold, and only below it -->
+<img src="/img/later.jpg" width="800" height="600" alt="" loading="lazy">` },
+    ],
+    host: {
+      vercel: { file: "next/image", lang: "js", code:
+`// next/image transforms on request — no build step, no committed derivatives
+import Image from "next/image";
+<Image src="/img/hero.jpg" width={960} height={540} priority alt="" />` },
+      netlify: { file: "Netlify Image CDN", lang: "html", code:
+`<!-- Netlify Image CDN: query params, original stays untouched -->
+<img src="/.netlify/images?url=/img/hero.jpg&w=960&fm=avif&q=70"
+     width="960" height="540" alt="" fetchpriority="high">` },
+      cloudflare: { file: "/cdn-cgi/image", lang: "html", code:
+`<!-- Cloudflare Image Resizing, via the /cdn-cgi path -->
+<img src="/cdn-cgi/image/width=960,format=auto,quality=70/img/hero.jpg"
+     width="960" height="540" alt="" fetchpriority="high">` },
+      nginx: { file: "build step", lang: "bash", code:
+`# no transform layer: generate the derivatives in the build
+npx sharp-cli -i img/hero.jpg -o img/hero-960.avif resize 960 -f avif
+npx sharp-cli -i img/hero.jpg -o img/hero-960.webp resize 960 -f webp` },
+    },
+    verify: "Lazy-loading the LCP image is the classic own goal: it delays the one paint the score is built on. loading=lazy belongs below the fold only, and fetchpriority=high belongs on exactly one image — give it to two and you have prioritised neither.",
+    check: "uses-responsive-images and modern-image-formats should fall towards zero savings. Then check the layout at 320px: explicit width and height on every img is what keeps CLS from coming back with the new files.",
+  },
+
+  "unused-css": {
+    steps: [
+      { title: "Purge against the rendered DOM, not the source", lang: "js", code:
+`// purgecss.config.js
+export default {
+  content: ["dist/**/*.html", "dist/**/*.js"],
+  // classes toggled at runtime never appear in the markup
+  safelist: [/^is-/, /^has-/, /^js-/, "open", "active"],
+};` },
+    ],
+    verify: "Purging is measured against a snapshot of the rendered page, so any class a script adds later — a modal, an open menu, an is-active state — is invisible to it and gets deleted. The safelist is not a nicety; it is the whole safety mechanism.",
+    check: "Screenshot-diff the purged build against the original at three widths, then click through every state the safelist names. The visual diff is the test — the byte count is only the reward.",
+  },
+
+  javascript: {
+    steps: [
+      { title: "Nothing blocking, nothing loaded before it is needed", lang: "html", code:
+`<script src="/js/app.js" defer></script>` },
+      { title: "Mount the heavy widget on intent", lang: "js", code:
+`const slot = document.querySelector("#chat");
+const load = () => import("/js/chat.js").then((m) => m.mount(slot));
+
+// whichever comes first: the browser is idle, or the user asks for it
+requestIdleCallback(load, { timeout: 4000 });
+slot.addEventListener("pointerenter", load, { once: true });` },
+    ],
+    verify: "Deferred work is moved, not deleted. Defer everything at once and it lands in a single burst just after first paint, which is precisely what TBT measures — the page can paint sooner and still feel worse under the thumb.",
+    check: "Watch TBT and long-tasks, not only LCP. A change that buys LCP points and gives back more in TBT is a regression, and the score will say so even when the filmstrip looks better.",
+  },
+
+  "third-party": {
+    steps: [
+      { title: "Tags wait for your content, not the other way round", lang: "js", code:
+`// after first paint, and never on the critical path
+addEventListener("load", () => {
+  requestIdleCallback(() => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.example.com/analytics.js";
+    s.async = true;
+    document.head.append(s);
+  });
+});` },
+    ],
+    verify: "Deferring a tag changes when its events fire. Analytics that miss the first pageview reads as a traffic drop rather than a timing change, and a consent script that now runs after the thing it gates is a compliance problem rather than a performance one.",
+    check: "Confirm the first pageview still records, and that anything gating other scripts still runs before them. This is a behaviour change — it belongs in the release note, not only in the diff.",
+  },
+
+  "serve-config": {
+    steps: [
+      { title: "Content-hash the filenames first", lang: "bash", code:
+`# immutable caching is only safe once the name changes with the bytes
+# esbuild: --entry-names=[name]-[hash]   vite/next: default` },
+    ],
+    host: {
+      vercel: { lang: "json", code:
+`{
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}` },
+      netlify: { lang: "toml", code:
+`[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"` },
+      cloudflare: { lang: "text", code:
+`/assets/*
+  Cache-Control: public, max-age=31536000, immutable` },
+      nginx: { lang: "nginx", code:
+`location /assets/ {
+  add_header Cache-Control "public, max-age=31536000, immutable";
+}
+
+brotli on;
+brotli_types text/css application/javascript image/svg+xml;` },
+    },
+    verify: "immutable is a year-long promise about a URL, and it is safe only once the filename changes with the bytes. Ship it on /style.css and returning visitors keep the stale file until their cache evicts it, with no way for you to call it back.",
+    check: "curl -I one hashed asset and one HTML document: the asset should carry max-age=31536000, immutable, the document should not, and both should come back with content-encoding: br.",
+  },
+
+  minify: {
+    steps: [
+      { title: "Minify the output, keep the sources readable", lang: "bash", code:
+`npx esbuild js/app.js --bundle --minify --target=es2020 \\
+  --outfile=dist/js/app.js` },
+    ],
+    verify: "Minifying an already-minified vendor bundle buys nothing measurable, and name mangling breaks anything that reads a function or class name at runtime — some DI containers, some analytics, some error reporters key off exactly that.",
+    check: "unminified-css and unminified-javascript should drop out of the audit list entirely. Smoke-test whatever depends on Function.prototype.name before shipping it.",
+  },
+};
+
 /* ═════════════════ plain-language generation ═════════════════ */
 
 const secs = (ms) => (ms >= 1000 ? `${(ms / 1000).toFixed(1)} seconds` : `${Math.round(ms)} ms`);
@@ -225,6 +429,6 @@ const fallbackCopy = (a) => ({
 });
 
 module.exports = {
-  MODULES, AUDIT_MODULE, NOT_OURS, COPY, plainDiagnosis, fallbackCopy,
+  MODULES, AUDIT_MODULE, NOT_OURS, COPY, IMPLEMENTATION, HOSTS, plainDiagnosis, fallbackCopy,
   secs, kbs, plainSecs, cap,
 };

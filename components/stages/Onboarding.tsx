@@ -206,7 +206,7 @@ export default function Onboarding({
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button type="submit"
-                className="rounded-full bg-white px-8 py-3.5 text-[15px] font-medium text-velo-abyss
+                className="rounded-full bg-white px-8 py-3.5 text-[15px] font-medium text-webchecker-abyss
                            transition hover:bg-white/90 active:scale-[0.98]">
                 Measure this page
               </button>

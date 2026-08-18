@@ -520,6 +520,40 @@ body {
 }
 
 /* Respect the OS setting. Everything still renders — it just stops moving. */
+/* ── reveal on scroll ──────────────────────────────────────────────────────
+   The report is several screens long, so a chart that animates on mount has
+   finished before anyone has scrolled to it. components/report/Reveal.tsx adds
+   .reveal only after mount, and only to blocks that are still below the fold —
+   so nothing is ever hidden after having been painted, and a page with no
+   script is a page with no hidden cards.
+
+   The nested rule is what makes this work with the existing chart animations
+   rather than beside them: every .dia-* animation is declared with fill-mode
+   both, so paused at frame zero it simply has not started — bars at zero
+   width, arcs at zero length. No second set of classes, no JS re-triggering,
+   and the staggered animation-delays inside a chart survive intact because a
+   paused timeline pauses the delay with it. */
+.reveal {
+   opacity: 0;
+   transform: translateY(18px);
+   transition:
+      opacity .75s var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform .75s var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+
+.reveal[data-in="true"] {
+   opacity: 1;
+   transform: none;
+}
+
+.reveal :is(.dia-grow, .dia-drop, .dia-pop, .dia-rise, .dia-in, .dia-draw, .dia-sweep) {
+   animation-play-state: paused;
+}
+
+.reveal[data-in="true"] :is(.dia-grow, .dia-drop, .dia-pop, .dia-rise, .dia-in, .dia-draw, .dia-sweep) {
+   animation-play-state: running;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
    .blob,
@@ -541,7 +575,10 @@ body {
    .dia-draw,
    .dia-flow,
    .dia-sweep,
-   .dia-pulse {
+   .dia-pulse,
+   .cta-pulse,
+   .cta-halo,
+   .cta-bolt {
       animation: none !important;
    }
 
@@ -550,6 +587,14 @@ body {
    .dia-draw,
    .dia-sweep {
       stroke-dashoffset: 0 !important;
+   }
+
+   /* A reveal with no motion is just a thing that is there. */
+   .reveal,
+   .reveal[data-in="false"] {
+      opacity: 1;
+      transform: none;
+      transition: none;
    }
 
    *,
@@ -564,4 +609,73 @@ body {
 .scroll-x {
    overflow-x: auto;
    -webkit-overflow-scrolling: touch;
+}
+
+/* ── the one CTA that should never blend into the rail ──────────────────────
+   A ring expanding out of the button's own edge and fading as it goes — the
+   same "notice me" language as a phone's incoming-call pulse, not a full
+   flashing button, which would read as an error state rather than an
+   invitation. color-mix against --color-accent so it stays correct through
+   light, dark, and the on-field inversion without a second set of colours. */
+@keyframes cta-pulse {
+   0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 45%, transparent);
+   }
+
+   70% {
+      box-shadow: 0 0 0 14px color-mix(in srgb, var(--color-accent) 0%, transparent);
+   }
+
+   100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 0%, transparent);
+   }
+}
+
+.cta-pulse {
+   animation: cta-pulse 2.6s ease-out infinite;
+}
+
+/* The bolt's halo: a conic sweep through the brand blues, continuously
+   rotating behind the (static) bolt mark. Kept as a ring rather than a filled
+   disc — the inset circle on top matches the button's own background, so the
+   colour only shows at the rim and the icon reads clearly at every angle. */
+@keyframes cta-spin {
+   from {
+      transform: rotate(0deg);
+   }
+
+   to {
+      transform: rotate(360deg);
+   }
+}
+
+.cta-halo {
+   background: conic-gradient(from 0deg,
+         var(--color-webchecker-sky),
+         var(--color-webchecker-pale),
+         var(--color-webchecker-mid),
+         var(--color-webchecker-deep),
+         var(--color-webchecker-sky));
+   animation: cta-spin 3.2s linear infinite;
+}
+
+/* Bolt reacts to attention, not to gravity: bouncing read as a toy, a
+   heartbeat scale reads as "charging up" — closer to what a lightning mark
+   should be doing. Idle by default; only runs while the button is actually
+   being engaged with. */
+@keyframes cta-bolt-pulse {
+
+   0%,
+   100% {
+      transform: scale(1);
+   }
+
+   50% {
+      transform: scale(1.22);
+   }
+}
+
+.cta-pulse:hover .cta-bolt,
+.cta-pulse:focus-visible .cta-bolt {
+   animation: cta-bolt-pulse 0.9s ease-in-out infinite;
 }

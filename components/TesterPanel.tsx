@@ -23,7 +23,7 @@ const OPTIONS: { id: DataSource; label: string; sub: string }[] = [
 const KEY = "webchecker.tester.source";
 
 export function useDataSource(): [DataSource, (s: DataSource) => void] {
-  const [source, setSource] = useState<DataSource>("auto");
+  const [source, setSource] = useState<DataSource>("sample");
   // Read after mount: localStorage is not available during SSR, and seeding
   // state from it directly would mismatch the server-rendered markup.
   useEffect(() => {

@@ -42,6 +42,22 @@ declare module "@/engine/core/extract" {
   export function classifyAudits(lhr: any): { insights: Audit[]; diagnostics: Audit[] };
 }
 
+declare module "@/engine/core/knowledge" {
+  /** Copy-and-adapt patterns for the developer layer, keyed by optimiser
+      module. `host` is present only where the change belongs to whatever is
+      serving the page rather than to the application. */
+  export interface ImplStep { title: string; lang: string; code: string }
+  export const IMPLEMENTATION: Record<string, {
+    steps: ImplStep[];
+    host?: Record<string, { lang: string; code: string; file?: string }>;
+    /** The trap this particular change invites. */
+    verify: string;
+    /** How to tell it actually worked, in the run after this one. */
+    check: string;
+  }>;
+  export const HOSTS: { id: string; label: string; file: string }[];
+}
+
 declare module "@/engine/core/explain" {
   export const DEFAULT_MODEL: string;
   /** Writes business-layer copy for audits the templates do not cover.

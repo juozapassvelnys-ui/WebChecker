@@ -14,12 +14,15 @@ const RING_STROKE: Record<Rating, string> = {
 };
 
 export function Gauge({
-  score, size = 96, caption, sub, onDark = false,
-}: { score: number; size?: number; caption?: string; sub?: string; onDark?: boolean }) {
+  score, size = 96, caption, sub, onDark = false, tone: toneOverride,
+}: { score: number; size?: number; caption?: string; sub?: string; onDark?: boolean; tone?: Rating }) {
   const r = size / 2 - size * 0.07;
   const c = 2 * Math.PI * r;
   const fill = (score / 100) * c;
-  const tone = band(score);
+  // Lighthouse's own band, unless the caller overrides it — used for the
+  // "after the plan" gauge, which reads as the outcome of the fix rather than
+  // a score graded on Lighthouse's curve, so it's green even at 89.
+  const tone = toneOverride ?? band(score);
   return (
     <div className="flex flex-col items-center gap-1.5">
       <div className="relative grid place-items-center" style={{ width: size, height: size }}>
@@ -123,4 +126,85 @@ export function Badge({
 
 export function Note({ children }: { children: React.ReactNode }) {
   return <p className="mt-4 text-[12.5px] leading-relaxed text-ink-faint">{children}</p>;
+}
+
+/* ── code, for the developer layer ─────────────────────────────────────────
+   A deliberately small highlighter. Everything it renders is written in this
+   repository — the snippets in engine/core/knowledge.js and nothing else — so
+   it does not have to survive arbitrary input, and a real tokenizer would be
+   ~40 KB of dependency for eight code blocks. It colours comments, strings,
+   numbers and tag/attribute names, and leaves the rest alone; a mis-colour is
+   a cosmetic bug rather than a wrong instruction.
+
+   Colours come from the categorical --color-res-* palette. That scale carries
+   no verdict, which is exactly right here: nothing about a string being green
+   should read as "good". */
+const CODE_COLOR = {
+  comment: "text-[color:var(--color-res-html)] opacity-70",
+  string: "text-[color:var(--color-res-css)]",
+  number: "text-[color:var(--color-res-font)]",
+  tag: "text-[color:var(--color-res-js)]",
+  attr: "text-[color:var(--color-res-img)]",
+} as const;
+
+type Piece = { t: string; c?: keyof typeof CODE_COLOR };
+
+function tokenize(line: string, lang: string): Piece[] {
+  const trimmed = line.trimStart();
+  const lineComment =
+    (lang === "bash" || lang === "nginx" || lang === "toml" || lang === "text") ? "#"
+    : (lang === "js" || lang === "css") ? "//" : null;
+
+  if (trimmed.startsWith("<!--") || (lineComment && trimmed.startsWith(lineComment)) ||
+      trimmed.startsWith("/*") || trimmed.startsWith("*")) {
+    return [{ t: line, c: "comment" }];
+  }
+
+  // One pass, alternating between the matched token and the text before it, so
+  // the pieces always reassemble into the original line.
+  const re = lang === "html"
+    ? /("[^"]*")|(<\/?[a-zA-Z][\w-]*)|(\b[a-z-]+(?==))|(\b\d+(\.\d+)?\b)/g
+    : /("[^"]*"|'[^']*')|(\b\d+(\.\d+)?\b)/g;
+
+  const out: Piece[] = [];
+  let last = 0;
+  for (const m of line.matchAll(re)) {
+    if (m.index! > last) out.push({ t: line.slice(last, m.index) });
+    const t = m[0];
+    out.push({
+      t,
+      c: t.startsWith('"') || t.startsWith("'") ? "string"
+        : t.startsWith("<") ? "tag"
+        : /^\d/.test(t) ? "number"
+        : "attr",
+    });
+    last = m.index! + t.length;
+  }
+  if (last < line.length) out.push({ t: line.slice(last) });
+  return out;
+}
+
+export function CodeBlock({ code, lang, label }: { code: string; lang: string; label?: string }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-line bg-ink/[0.045]">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-3.5 py-2">
+        <span className="truncate text-[11.5px] text-ink-soft">{label}</span>
+        <span className="shrink-0 rounded bg-ink/8 px-1.5 py-0.5 font-mono text-[10.5px] uppercase tracking-wide text-ink-faint">
+          {lang}
+        </span>
+      </div>
+      <pre className="scroll-x px-3.5 py-3 font-mono text-[12px] leading-[1.65]">
+        <code>
+          {code.split("\n").map((line, i) => (
+            <span key={i} className="block">
+              {tokenize(line, lang).map((p, j) =>
+                p.c ? <span key={j} className={CODE_COLOR[p.c]}>{p.t}</span> : <span key={j}>{p.t}</span>
+              )}
+              {line === "" ? " " : ""}
+            </span>
+          ))}
+        </code>
+      </pre>
+    </div>
+  );
 }

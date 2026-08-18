@@ -33,10 +33,32 @@ export default function Overview({
 
       {/* Directly under the score, not at the foot of the rail: this is the
           moment the number lands, and it is the only point in the report where
-          the reader already knows enough to decide anything. */}
+          the reader already knows enough to decide anything. The brand bolt —
+          the same mark in the header — spins inside a rotating halo of brand
+          blues, so the one animated thing on the rail is recognisably "ours"
+          rather than a generic loading spinner. Sized to read as a headline,
+          not one panel among several. */}
       <button onClick={onConclude}
-        className="w-full rounded-2xl bg-accent px-5 py-3.5 text-[14.5px] font-medium text-on-accent transition hover:opacity-90 active:scale-[0.99]">
-        {biz ? "What do you want to do with this?" : "Choose a handoff"}
+        className="cta-pulse group relative w-full rounded-2xl bg-accent px-6 py-7
+                   text-center shadow-[0_14px_32px_-14px_rgb(3_12_20/0.55)] transition
+                   hover:-translate-y-0.5 hover:opacity-95 active:scale-[0.99]">
+        <span className="flex flex-col items-center gap-3">
+          <span className="relative grid size-14 shrink-0 place-items-center">
+            <span aria-hidden className="cta-halo absolute inset-0 rounded-full" />
+            <span aria-hidden className="absolute inset-[5px] rounded-full bg-accent" />
+            <svg viewBox="0 0 24 24" aria-hidden className="cta-bolt relative size-6 text-on-accent">
+              <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor" />
+            </svg>
+          </span>
+          <span className="flex flex-col items-center gap-1.5 transition-transform duration-300 group-hover:scale-[1.08]">
+            <span className="block text-[26px] font-extrabold leading-[1.15] tracking-tight text-on-accent">
+              {biz ? "Optimise your performance" : "Optimise this page"}
+            </span>
+            <span className="block text-[21px] font-bold leading-snug tracking-tight text-on-accent/75 transition-colors duration-300 group-hover:text-on-accent">
+              {biz ? "Choose how to proceed" : "Choose a handoff"}
+            </span>
+          </span>
+        </span>
       </button>
 
       <LostPoints result={result} biz={biz} />
@@ -73,7 +95,11 @@ function ScoreCard({ result, biz }: { result: RunResult; biz: boolean }) {
           <path d="M6 14h16m0 0-6-6m6 6-6 6" stroke="currentColor" strokeWidth="2" fill="none"
             strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <Gauge score={after} size={104} caption="After the plan" sub="not yet measured" onDark />
+        {/* Green whenever the target isn't still in the poor band — this ring
+            is the destination, not a score being graded on Lighthouse's own
+            curve, so 89 reads as the win it is rather than "still amber". */}
+        <Gauge score={after} size={104} caption="After the plan" sub="not yet measured" onDark
+          tone={band(after) === "poor" ? undefined : "good"} />
       </div>
 
       <p className="mt-4 border-t border-white/15 pt-3 text-[12px] leading-relaxed text-white/70">

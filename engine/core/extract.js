@@ -20,6 +20,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const median = (arr) => [...arr].sort((a, b) => a - b)[Math.floor(arr.length / 2)];
 const round = (n, d = 0) => Number(n.toFixed(d));
 
+// Lighthouse 13's "Insight" audits (ids ending -insight) never populate the
+// old details.overallSavingsBytes field that pre-13 audits used — Chrome
+// moved the number to details.debugData.wastedBytes, and some audits (e.g.
+// image-delivery-insight) only carry it per-row in details.items[].wastedBytes
+// with no aggregate at all. Reading only the old field silently reports 0 KB
+// for a finding Lighthouse's own displayValue already quotes a real number
+// for (e.g. "Est savings of 208 KiB").
+function overallSavingsBytes(audit) {
+  const det = audit.details;
+  if (!det) return 0;
+  if (Number.isFinite(det.overallSavingsBytes)) return det.overallSavingsBytes;
+  if (Number.isFinite(det.debugData?.wastedBytes)) return det.debugData.wastedBytes;
+  if (Array.isArray(det.items)) {
+    const sum = det.items.reduce((t, it) => t + (Number(it.wastedBytes) || 0), 0);
+    if (sum) return sum;
+  }
+  return 0;
+}
+
 function severityOf(audit) {
   if (audit.scoreDisplayMode === "informative" || audit.scoreDisplayMode === "manual") return "neutral";
   if (audit.score === null) return "neutral";
@@ -49,7 +68,7 @@ function classifyAudits(lhr) {
       savingsMs: Math.round(audit.metricSavings
         ? Math.max(...Object.values(audit.metricSavings).map(Number).filter(Number.isFinite), 0)
         : audit.details?.overallSavingsMs || 0),
-      savingsKb: Math.round((audit.details?.overallSavingsBytes || 0) / 1024),
+      savingsKb: Math.round(overallSavingsBytes(audit) / 1024),
       // Lighthouse's own per-metric estimate: {LCP, FCP, TBT, CLS}. This is what
       // the projection is built from — we do not invent target values.
       metricSavings: audit.metricSavings || null,

@@ -588,7 +588,13 @@ body {
    .dia-pulse,
    .cta-pulse,
    .cta-halo,
-   .cta-bolt {
+   .cta-bolt,
+   .check-pulse,
+   .check-landed,
+   .check-spinner,
+   .dot-landed,
+   .progress-shimmer,
+   .score-landed {
       animation: none !important;
    }
 
@@ -619,6 +625,147 @@ body {
 .scroll-x {
    overflow-x: auto;
    -webkit-overflow-scrolling: touch;
+}
+
+/* ── quick-scan checklist (components/stages/Running.tsx) ──────────────────
+   A row starts pending — dim label, pulsing dot, no border fill — and stays
+   that way until its check actually resolves. `check-landed` is only ever
+   added once real data has arrived, so the animation IS the moment the
+   finding shows up rather than a scripted reveal on a timer. --check-delay
+   staggers rows a touch so seven checks landing in the same tick (a fast
+   page) still read as a sequence rather than a flash. */
+@keyframes check-in {
+   from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+   }
+
+   to {
+      opacity: 1;
+      transform: none;
+   }
+}
+
+@keyframes check-pulse {
+
+   0%,
+   100% {
+      opacity: 0.28;
+   }
+
+   50% {
+      opacity: 0.75;
+   }
+}
+
+.check-landed {
+   animation: check-in 0.5s var(--ease-out-expo) both;
+   animation-delay: var(--check-delay, 0ms);
+}
+
+.check-pulse {
+   animation: check-pulse 1.3s ease-in-out infinite;
+}
+
+/* A small ring spinner for a check still in flight — reads as "actively
+   working" in a way a flat pulsing dot did not. Sized to sit exactly where
+   the landed dot appears, so nothing shifts when a check resolves. */
+.check-spinner {
+   width: 9px;
+   height: 9px;
+   border-radius: 9999px;
+   border: 1.5px solid rgb(255 255 255 / 0.18);
+   border-top-color: rgb(255 255 255 / 0.8);
+   animation: check-spin 0.8s linear infinite;
+}
+
+@keyframes check-spin {
+   to {
+      transform: rotate(360deg);
+   }
+}
+
+/* The status dot pops in slightly after its row starts appearing — the row
+   is the container arriving, the dot is the verdict landing inside it, and
+   splitting the two into a beat gives the moment a little more weight than
+   everything moving as one block. */
+@keyframes dot-pop {
+   0% {
+      opacity: 0;
+      transform: scale(0.3);
+   }
+
+   65% {
+      opacity: 1;
+      transform: scale(1.35);
+   }
+
+   100% {
+      transform: scale(1);
+   }
+}
+
+.dot-landed {
+   animation: dot-pop 0.45s var(--ease-out-expo) both;
+   animation-delay: calc(var(--check-delay, 0ms) + 90ms);
+}
+
+/* A highlight sweeping along the filled portion of the run's progress bar —
+   the width change alone reads as static between updates; this keeps the bar
+   looking like something is actually in flight even when no event has
+   landed in the last few seconds. */
+@keyframes progress-shimmer {
+   from {
+      transform: translateX(-100%);
+   }
+
+   to {
+      transform: translateX(100%);
+   }
+}
+
+.progress-shimmer {
+   background: linear-gradient(90deg,
+         transparent,
+         rgb(255 255 255 / 0.65) 45%,
+         rgb(255 255 255 / 0.65) 55%,
+         transparent);
+   animation: progress-shimmer 1.6s ease-in-out infinite;
+}
+
+/* ── run-score boxes (components/stages/Running.tsx) ──────────────────────
+   A score landing is the payoff of a 20-40s wait; a plain colour swap
+   undersold it. score-pop gives the box a small overshoot on arrival,
+   score-ring is a one-shot expanding flash rather than cta-pulse's loop —
+   the run only lands once, so the ring should say so once and stop. */
+@keyframes score-pop {
+   0% {
+      transform: scale(0.72);
+   }
+
+   55% {
+      transform: scale(1.06);
+   }
+
+   100% {
+      transform: scale(1);
+   }
+}
+
+@keyframes score-ring {
+   from {
+      box-shadow: 0 0 0 0 color-mix(in srgb, white 55%, transparent);
+   }
+
+   to {
+      box-shadow: 0 0 0 14px color-mix(in srgb, white 0%, transparent);
+   }
+}
+
+.score-landed {
+   animation:
+      score-pop 0.5s var(--ease-out-expo) both,
+      score-ring 0.7s ease-out both;
 }
 
 /* ── the one CTA that should never blend into the rail ──────────────────────

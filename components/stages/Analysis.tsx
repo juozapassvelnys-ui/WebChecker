@@ -21,6 +21,7 @@ import type { Audience, RunResult } from "@/lib/types";
 import { Badge, Card, CardHead, CodeBlock, MetricRing, Note, SevMark } from "@/components/report/Primitives";
 import Overview from "@/components/report/Overview";
 import { WaitLine, WeightRing } from "@/components/report/BizCharts";
+import { WaitGlyph, WeightGlyph, WorthGlyph } from "@/components/report/StageDiagrams";
 import Reveal from "@/components/report/Reveal";
 import { IMPLEMENTATION, HOSTS } from "@/engine/core/knowledge";
 import { band, fmt, jobCopy, kb, pct, plainSaving, rating, RATING_TEXT, secs, splitLead } from "@/lib/format";
@@ -158,24 +159,45 @@ function ProvenanceTag({ provenance }: { provenance: RunResult["provenance"] }) 
 
 /* ═══════════════ 1 · the verdict ═══════════════ */
 
-/* A slide of the business headline: eyebrow, one claim, the sentence behind
-   it, and the figures that back it. Deliberately the same shape three times —
-   the point of the slideshow is that the reader learns the shape once. */
+/* A slide of the business headline: stage number, eyebrow, a small figure
+   unique to this reading, one claim, the sentence behind it, and the figures
+   that back it. Deliberately the same shape three times — the point of the
+   slideshow is that the reader learns the shape once. The leading 0{n}/0{total}
+   borrows the numeral treatment SectionHead uses for the sections beneath
+   (§1, §2…) so the reader meets the "this is a position in a sequence"
+   grammar here first, before it recurs — sized up from a caption to
+   something that reads as a chapter mark rather than fine print. The figure
+   is a compact cousin of the full chart the same measurement gets further
+   down the page (StageDiagrams.tsx), not a decorative icon. */
 function InsightSlide({
-  eyebrow, claim, detail, badges, note,
+  n, total, eyebrow, claim, detail, badges, note, glyph,
 }: {
+  n: number; total: number;
   eyebrow: string; claim: string; detail?: string | null;
-  badges: React.ReactNode; note?: string;
+  badges: React.ReactNode; note?: string; glyph: React.ReactNode;
 }) {
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-line bg-surface p-7 sm:p-9">
-      <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-ink-faint">{eyebrow}</p>
-      <h1 className="tighter mt-3 max-w-[20ch] text-pretty text-[32px] font-semibold leading-[1.05] sm:max-w-[26ch] sm:text-[46px]">
-        {claim}
-      </h1>
-      {detail && <p className="mt-5 max-w-2xl text-[16.5px] leading-[1.6] text-ink-soft sm:text-[17.5px]">{detail}</p>}
-      <div className="mt-6 flex flex-wrap gap-2.5">{badges}</div>
-      {note && <p className="mt-5 max-w-xl text-[14.5px] leading-relaxed text-ink-soft">{note}</p>}
+    <div className="flex h-full flex-col gap-7 rounded-2xl border border-line bg-surface p-7 sm:p-9 md:flex-row md:items-center md:gap-10">
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-[14px] tabular-nums text-ink-faint sm:text-[15px]">
+            0{n}<span className="text-ink-faint/50">/0{total}</span>
+          </span>
+          <span aria-hidden className="h-4 w-px bg-line" />
+          <p className="text-[13.5px] font-semibold uppercase tracking-[0.14em] text-ink-soft sm:text-[15px]">
+            {eyebrow}
+          </p>
+        </div>
+        <h1 className="tighter mt-3 max-w-[20ch] text-pretty text-[32px] font-semibold leading-[1.05] sm:max-w-[26ch] sm:text-[46px]">
+          {claim}
+        </h1>
+        {detail && <p className="mt-5 max-w-2xl text-[16.5px] leading-[1.6] text-ink-soft sm:text-[17.5px]">{detail}</p>}
+        <div className="mt-6 flex flex-wrap gap-2.5">{badges}</div>
+        {note && <p className="mt-5 max-w-xl text-[14.5px] leading-relaxed text-ink-soft">{note}</p>}
+      </div>
+      <div className="flex shrink-0 justify-center md:w-[210px]" aria-hidden="true">
+        {glyph}
+      </div>
     </div>
   );
 }
@@ -289,16 +311,21 @@ function InsightSlideshow({ slides }: { slides: React.ReactNode[] }) {
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          {slides.map((_, i) => (
-            <button key={i} aria-label={`Show reading ${i + 1} of ${slides.length}`}
-              aria-current={i === active}
-              onClick={() => { stop(); glide(i); }}
-              className={`h-1.5 rounded-full transition-all duration-500 ease-out ${
-                i === active ? "w-8 bg-ink" : "w-3 bg-ink/25 hover:bg-ink/45"
-              }`} />
-          ))}
-          {auto && <span className="ml-1.5 text-[11.5px] text-ink-faint">auto</span>}
+        <div className="flex items-center gap-2.5">
+          <span className="font-mono text-[11px] tabular-nums text-ink-faint">
+            reading {active + 1}<span className="text-ink-faint/50">/{slides.length}</span>
+          </span>
+          <div className="flex items-center gap-2">
+            {slides.map((_, i) => (
+              <button key={i} aria-label={`Show reading ${i + 1} of ${slides.length}`}
+                aria-current={i === active}
+                onClick={() => { stop(); glide(i); }}
+                className={`h-1.5 rounded-full transition-all duration-500 ease-out ${
+                  i === active ? "w-8 bg-ink" : "w-3 bg-ink/25 hover:bg-ink/45"
+                }`} />
+            ))}
+          </div>
+          {auto && <span className="text-[11.5px] text-ink-faint">auto</span>}
         </div>
         <div className="flex items-center gap-2">
           <button onClick={() => { stop(); glide((active - 1 + slides.length) % slides.length); }}
@@ -316,6 +343,7 @@ function InsightSlideshow({ slides }: { slides: React.ReactNode[] }) {
 function Verdict({ result, biz }: { result: RunResult; biz: boolean }) {
   const { plan, side } = result;
   const lcp = plan.metrics.find((m) => m.id === "lcp")!;
+  const fcp = plan.metrics.find((m) => m.id === "fcp")!;
   const before = plan.score.before, after = plan.score.after;
   const runs = side.score.runs.length;
   // Claim as the headline, the sentence that backs it at reading size beneath.
@@ -331,6 +359,7 @@ function Verdict({ result, biz }: { result: RunResult; biz: boolean }) {
 
     const slides = [
       <InsightSlide key="wait"
+        n={1} total={3}
         eyebrow="Where you are"
         claim={claim}
         detail={detail}
@@ -341,9 +370,11 @@ function Verdict({ result, biz }: { result: RunResult; biz: boolean }) {
           {plan.diagnosis.binding.id !== "lcp" && (
             <Badge tone="soft">{secs(lcp.before.value)} before your content shows</Badge>
           )}
-        </>} />,
+        </>}
+        glyph={<WaitGlyph fcp={fcp.before.value} lcp={lcp.before.value} />} />,
 
       <InsightSlide key="weight"
+        n={2} total={3}
         eyebrow="What it costs to open"
         claim={`Your visitor downloads ${kb(w.total)} before this page is finished.`}
         detail={`${heaviest[0]} alone is ${heaviestShare}% of that, arriving over a phone connection ${
@@ -353,9 +384,11 @@ function Verdict({ result, biz }: { result: RunResult; biz: boolean }) {
           <Badge tone="soft">{kb(w.total)} downloaded</Badge>
           {w.requests ? <Badge tone="soft">{w.requests} files</Badge> : null}
           <Badge tone="soft">{heaviest[0].toLowerCase()} lead the weight</Badge>
-        </>} />,
+        </>}
+        glyph={<WeightGlyph weight={w} />} />,
 
       <InsightSlide key="worth"
+        n={3} total={3}
         eyebrow="What the changes are worth"
         claim={saved >= 0.15
           ? `The same page, ${secs(saved)} sooner.`
@@ -365,7 +398,8 @@ function Verdict({ result, biz }: { result: RunResult; biz: boolean }) {
           <Badge tone={band(after)}>{after} / 100 projected</Badge>
           <Badge tone="good">+{plan.score.delta} points</Badge>
           <Badge tone="soft">nothing executed yet</Badge>
-        </>} />,
+        </>}
+        glyph={<WorthGlyph before={before} after={after} />} />,
     ];
 
     return (

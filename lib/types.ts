@@ -157,3 +157,23 @@ export type RunEvent =
   | { type: "run"; done: number; total: number; score?: number }
   | { type: "result"; result: RunResult }
   | { type: "error"; error: string; fix: string };
+
+/* ── quick scan: real HTTP checks that land in seconds, while the PSI run
+   above is still in flight. See engine/core/quickscan.js. ── */
+export type CheckStatus = "pass" | "warn" | "fail" | "skip";
+
+export interface QuickCheck {
+  id: string;
+  label: string;
+  status: CheckStatus;
+  detail: string;
+}
+
+export interface QuickScanSummary {
+  passed: number; warned: number; failed: number; total: number;
+  verdict: "good" | "average" | "poor";
+}
+
+export type QuickScanEvent =
+  | { type: "check"; check: QuickCheck }
+  | { type: "done"; elapsedMs: number; summary: QuickScanSummary | null };

@@ -17,7 +17,7 @@ import Running from "@/components/stages/Running";
 import Analysis from "@/components/stages/Analysis";
 import Conclusion from "@/components/stages/Conclusion";
 import TesterPanel, { useDataSource } from "@/components/TesterPanel";
-import type { Audience, Brief, RunEvent, RunResult } from "@/lib/types";
+import type { Audience, Brief, QuickCheck, QuickScanEvent, QuickScanSummary, RunEvent, RunResult } from "@/lib/types";
 
 type Stage = "onboarding" | "running" | "analysis" | "conclusion";
 const TOTAL_RUNS = 5;
@@ -30,16 +30,58 @@ export default function Page() {
   const [status, setStatus] = useState("Starting…");
   const [error, setError] = useState<string | null>(null);
   const [runs, setRuns] = useState<number[]>([]);
+  const [quickChecks, setQuickChecks] = useState<QuickCheck[]>([]);
+  const [quickSummary, setQuickSummary] = useState<QuickScanSummary | null>(null);
   const [dataSource, setDataSource] = useDataSource();
   const abort = useRef<AbortController | null>(null);
+  const quickAbort = useRef<AbortController | null>(null);
+
+  /* Real checks that land in a few seconds via plain HTTP requests — see
+     engine/core/quickscan.js. Fired alongside the PSI run so there is
+     something true on screen well before the first 20–40s Lighthouse pass
+     completes. Best-effort: any failure here is silent, since the real
+     report never depends on it. */
+  const startQuickScan = useCallback(async (url: string) => {
+    quickAbort.current?.abort();
+    const ctrl = new AbortController();
+    quickAbort.current = ctrl;
+    try {
+      const res = await fetch("/api/quickscan", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ url }),
+        signal: ctrl.signal,
+      });
+      if (!res.ok || !res.body) return;
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const lines = buf.split("\n");
+        buf = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const e = JSON.parse(line) as QuickScanEvent;
+          if (e.type === "check") setQuickChecks((c) => [...c, e.check]);
+          if (e.type === "done") setQuickSummary(e.summary);
+        }
+      }
+    } catch { /* best-effort only — the PSI stream is the run that matters */ }
+  }, []);
 
   const start = useCallback(async (b: Brief) => {
     setBrief(b);
     setAudience(b.audience);
     setRuns([]);
+    setQuickChecks([]);
+    setQuickSummary(null);
     setError(null);
     setStatus(dataSource === "sample" ? "Loading the sample run…" : "Contacting PageSpeed Insights…");
     setStage("running");
+    if (dataSource !== "sample") startQuickScan(b.url);
 
     abort.current?.abort();
     const ctrl = new AbortController();
@@ -97,6 +139,7 @@ export default function Page() {
 
   const restart = useCallback(() => {
     abort.current?.abort();
+    quickAbort.current?.abort();
     setResult(null);
     setStage("onboarding");
   }, []);
@@ -111,7 +154,8 @@ export default function Page() {
       {stage === "onboarding" && <Onboarding onStart={start} error={error} />}
 
       {stage === "running" && brief && (
-        <Running brief={brief} status={status} runs={runs} total={TOTAL_RUNS} />
+        <Running brief={brief} status={status} runs={runs} total={TOTAL_RUNS}
+          quickChecks={quickChecks} quickSummary={quickSummary} />
       )}
 
       {stage === "analysis" && result && (

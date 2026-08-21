@@ -90,11 +90,13 @@ const AUDIT_MODULE = {
   "layout-shift-culprits": "images", "layout-shift-elements": "images", "non-composited-animations": "images",
   // css / js weight
   "unused-css-rules": "unused-css", "unused-javascript": "javascript", "legacy-javascript": "javascript",
-  "duplicated-javascript": "javascript", "bootup-time": "javascript", "mainthread-work-breakdown": "javascript",
+  "legacy-javascript-insight": "javascript",
+  "duplicated-javascript": "javascript", "duplicated-javascript-insight": "javascript",
+  "bootup-time": "javascript", "mainthread-work-breakdown": "javascript",
   "long-tasks": "javascript", "forced-reflow": "javascript", "forced-reflow-insight": "javascript",
   // third party
   "third-party-summary": "third-party", "third-parties": "third-party",
-  "third-party-facades": "third-party", "third-party-insight": "third-party",
+  "third-party-facades": "third-party", "third-parties-insight": "third-party",
   // serving
   "uses-text-compression": "serve-config", "uses-long-cache-ttl": "serve-config",
   "cache-insight": "serve-config", "uses-http2": "serve-config",

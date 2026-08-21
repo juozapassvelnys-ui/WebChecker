@@ -1,7 +1,7 @@
 /* Type surface for the CommonJS engine core. The core stays plain JS so the CLI
    can require() it directly with no build step; these declarations give the
    Next app the same types without duplicating the implementation. */
-import type { Measurements, Plan, Side, MetricId, Audit } from "./types";
+import type { Measurements, Plan, Side, MetricId, Audit, QuickCheck, QuickScanSummary } from "./types";
 
 declare module "@/engine/core/scoring" {
   export const METRICS: Record<MetricId, {
@@ -56,6 +56,14 @@ declare module "@/engine/core/knowledge" {
     check: string;
   }>;
   export const HOSTS: { id: string; label: string; file: string }[];
+}
+
+declare module "@/engine/core/quickscan" {
+  export function runQuickScan(
+    url: string,
+    opts?: { onCheck?: (check: QuickCheck) => void; signal?: AbortSignal }
+  ): Promise<{ checks: QuickCheck[]; elapsedMs: number; ok: boolean; summary: QuickScanSummary | null }>;
+  export function fmtBytes(n: number): string;
 }
 
 declare module "@/engine/core/explain" {
